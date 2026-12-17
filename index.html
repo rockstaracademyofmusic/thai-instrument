@@ -168,6 +168,10 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
 .app.multi{height:auto;min-height:100dvh;grid-template-rows:auto auto auto auto}
 .stage.multi{grid-template-rows:none;grid-auto-rows:auto}
 .stage.multi>.pn{height:clamp(200px,calc((100dvh - 214px) / var(--n,2)),640px)}
+.stage.multi.side{grid-template-columns:minmax(0,1fr) minmax(280px,30%)}
+.stage.multi.side>#pnW{grid-column:2;height:auto;min-height:420px}
+@media(max-width:800px){.stage.multi.side{grid-template-columns:minmax(0,1fr)}.stage.multi.side>#pnW{grid-column:auto;grid-row:auto!important;height:clamp(420px,70vh,700px)}}
+.stage:not(.multi)>#pnW svg{max-width:1000px;margin:0 auto}
 .tick{position:sticky;top:0;z-index:5}
 .ctl{position:sticky;bottom:0;z-index:5}
 .it{cursor:pointer}
@@ -214,7 +218,7 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
   <g id="tBars"></g><g id="tFx"></g><g id="tMal"></g>
 </svg></div>
 <div class="pn" id="pnW" hidden><div class="tag"><span>ขลุ่ยรีคอร์เดอร์</span><button class="howb" id="howBtn">วิธีเล่น · ตารางนิ้ว</button></div>
-<svg id="recSvg" viewBox="20 -14 1260 414" role="img" aria-label="ขลุ่ยรีคอร์เดอร์ แสดงตำแหน่งนิ้วที่ต้องปิดสำหรับโน้ตที่กำลังเป่า"></svg></div>
+<svg id="recSvg" viewBox="10 20 880 950" role="img" aria-label="ขลุ่ยรีคอร์เดอร์ แสดงตำแหน่งนิ้วที่ต้องปิดสำหรับโน้ตที่กำลังเป่า"></svg></div>
 <div class="pn" id="pnG" hidden><div class="tag"><span>ฆ้องวงใหญ่</span></div>
 <svg id="gong" viewBox="58 22 1084 712" role="img" aria-label="ฆ้องวงใหญ่ 16 ลูก กดที่ลูกฆ้องเพื่อตีได้">
   <g id="gFrame"></g><g id="gItems"></g><g id="gFx"></g><g id="gMal"></g>
@@ -457,38 +461,41 @@ function miniFing(v,w=46){ // ผังนิ้วแนวตั้งขน�
   return h+`<line x1="${w/2-13}" y1="82" x2="${w/2+13}" y2="82" stroke="#c0392b" stroke-width="2"/></svg>`;
 }
 {
-  const svg=$('recSvg'),X=[560,640,720,860,940,1020,1100];
-  svg.innerHTML=`<defs><linearGradient id="recB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e8"/><stop offset=".45" stop-color="#efdcb8"/><stop offset="1" stop-color="#b8956a"/></linearGradient></defs>
-  <g id="recInfo"><rect x="30" y="40" width="250" height="300" rx="22" fill="#0b1630" stroke="#2c4680" stroke-width="2"/>
-   <text x="155" y="80" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0">กำลังเป่า</text>
-   <text id="recBig" x="155" y="205" text-anchor="middle" font-family="Kanit,sans-serif" font-size="120" font-weight="600" fill="#fff">–</text>
-   <text id="recWest" x="155" y="255" text-anchor="middle" font-family="Kanit,sans-serif" font-size="30" fill="#ffd35c"></text>
-   <text id="recNext" x="155" y="315" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0"></text></g>
-  <g id="breath" opacity="0">${[0,1,2].map(k=>`<path d="M${300+k*0} ${172+k*18} q12 -8 24 0 t24 0" fill="none" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>
-  <path d="M352 168 L470 160 L470 240 L352 232 Q338 200 352 168Z" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
-  <rect x="440" y="166" width="22" height="14" rx="2" fill="#3a2a1e"/>
-  <rect x="468" y="158" width="18" height="84" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
-  <rect x="484" y="164" width="680" height="72" rx="10" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
-  <rect x="780" y="160" width="16" height="80" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
-  <path d="M1160 164 L1250 146 Q1270 200 1250 254 L1160 236Z" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
-  <rect x="1160" y="158" width="16" height="84" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
-  <text x="640" y="120" text-anchor="middle" font-family="Kanit,sans-serif" font-size="24" font-weight="600" fill="#9fc0ff">มือซ้าย</text>
-  <text x="980" y="120" text-anchor="middle" font-family="Kanit,sans-serif" font-size="24" font-weight="600" fill="#ffd35c">มือขวา</text>
-  <path d="M545 132 h190 M845 132 h270" stroke-width="3" stroke-linecap="round" fill="none" stroke="#ffffff55"/>
-  ${['ชี้','กลาง','นาง','ชี้','กลาง','นาง','ก้อย'].map((t,k)=>`<text x="${X[k]}" y="${k<3?290:290}" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="${k<3?'#9fc0ff':'#ffd35c'}">${t}</text><text x="${X[k]}" y="316" text-anchor="middle" font-family="Kanit,sans-serif" font-size="16" fill="#a9bbe0">รู ${k+1}</text>`).join('')}
+  const svg=$('recSvg'),Y=[262,330,398,512,580,648,716],RX=560;
+  const fin=['ชี้','กลาง','นาง','ชี้','กลาง','นาง','ก้อย'];
+  svg.innerHTML=`<defs><linearGradient id="recB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8956a"/><stop offset=".35" stop-color="#fff8e8"/><stop offset=".6" stop-color="#efdcb8"/><stop offset="1" stop-color="#9c7a50"/></linearGradient></defs>
+  <g id="recInfo"><rect x="30" y="300" width="250" height="300" rx="22" fill="#0b1630" stroke="#2c4680" stroke-width="2"/>
+   <text x="155" y="340" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0">กำลังเป่า</text>
+   <text id="recBig" x="155" y="465" text-anchor="middle" font-family="Kanit,sans-serif" font-size="120" font-weight="600" fill="#fff">–</text>
+   <text id="recWest" x="155" y="515" text-anchor="middle" font-family="Kanit,sans-serif" font-size="30" fill="#ffd35c"></text>
+   <text id="recNext" x="155" y="575" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0"></text></g>
+  <g id="breath" opacity="0">${[-1,0,1].map(k=>`<path d="M${RX+k*20} 70 q-8 -12 0 -24 t0 -24" fill="none" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>
+  <path d="M${RX-34} 200 L${RX-30} 96 Q${RX} 76 ${RX+30} 96 L${RX+34} 200Z" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
+  <rect x="${RX-12}" y="150" width="24" height="18" rx="2" fill="#3a2a1e"/>
+  <rect x="${RX-42}" y="196" width="84" height="18" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
+  <rect x="${RX-36}" y="212" width="72" height="560" rx="10" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
+  <rect x="${RX-40}" y="448" width="80" height="16" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
+  <rect x="${RX-42}" y="768" width="84" height="18" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
+  <path d="M${RX-36} 784 L${RX-56} 880 Q${RX} 896 ${RX+56} 880 L${RX+36} 784Z" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
+  <path d="M${RX+80} 240 v186 M${RX+80} 490 v250"  stroke-width="4" stroke-linecap="round" fill="none" stroke="#ffffff44"/>
+  <text x="${RX+100}" y="228" font-family="Kanit,sans-serif" font-size="26" font-weight="600" fill="#9fc0ff">มือซ้าย</text>
+  <text x="${RX+100}" y="478" font-family="Kanit,sans-serif" font-size="26" font-weight="600" fill="#ffd35c">มือขวา</text>
+  ${fin.map((t,k)=>`<text x="${RX+130}" y="${Y[k]+8}" font-family="Kanit,sans-serif" font-size="22" fill="${k<3?'#9fc0ff':'#ffd35c'}">รู ${k+1} · ${t}${k<3?'ซ้าย':'ขวา'}</text>`).join('')}
+  <path d="M${RX-30} 230 L392 230" stroke="#ffffff55" stroke-dasharray="5 6"/>
+  <text x="372" y="292" text-anchor="middle" font-family="Kanit,sans-serif" font-size="18" fill="#9fc0ff">รูหลัง</text>
+  <text x="372" y="314" text-anchor="middle" font-family="Kanit,sans-serif" font-size="16" fill="#a9bbe0">โป้งซ้าย</text>
   <g id="recHoles"></g>
-  <text x="500" y="378" font-family="Kanit,sans-serif" font-size="18" fill="#a9bbe0">รูหลัง = นิ้วโป้งซ้าย</text>
-  <g font-family="Kanit,sans-serif" font-size="16" fill="#cfd9ee"><circle cx="760" cy="372" r="9" fill="#1d1410" stroke="#fff"/><text x="776" y="378">ปิด</text><circle cx="830" cy="372" r="9" fill="#fffaf0" stroke="#5b4636"/><text x="846" y="378">เปิด</text><circle cx="910" cy="372" r="9" fill="#fffaf0" stroke="#5b4636"/><path d="M910 363A9 9 0 0 0 910 381Z" fill="#1d1410"/><text x="926" y="378">เปิดครึ่ง</text></g>`;
+  <g font-family="Kanit,sans-serif" font-size="18" fill="#cfd9ee"><circle cx="420" cy="940" r="10" fill="#1d1410" stroke="#fff"/><text x="436" y="946">ปิด</text><circle cx="500" cy="940" r="10" fill="#fffaf0" stroke="#5b4636"/><text x="516" y="946">เปิด</text><circle cx="584" cy="940" r="10" fill="#fffaf0" stroke="#5b4636"/><path d="M584 930A10 10 0 0 0 584 950Z" fill="#1d1410"/><text x="600" y="946">เปิดครึ่ง</text></g>`;
   REC.draw=v=>{
     const f=v==null?[0,0,0,0,0,0,0,0]:FING[v];
-    let h=`<rect x="472" y="330" width="56" height="2" fill="none"/>`+holeSVG(f[0],500,345,17);
-    h+=`<path d="M500 328 L500 240" stroke="#ffffff44" stroke-dasharray="4 5"/>`;
+    let h='';
+    if(f[0]>0)h+=`<circle cx="372" cy="230" r="32" fill="#2f63d6" opacity=".35"/>`;
+    h+=holeSVG(f[0],372,230,20);
     for(let k=1;k<8;k++){
-      const cx=X[k-1],on=f[k]>0;
-      if(on)h+=`<circle cx="${cx}" cy="200" r="34" fill="${k<4?'#2f63d6':'#e0a92e'}" opacity=".35"/>`;
-      h+=holeSVG(f[k],cx,200,20,k>=6);
+      const cy=Y[k-1];
+      if(f[k]>0)h+=`<circle cx="${RX}" cy="${cy}" r="33" fill="${k<4?'#2f63d6':'#e0a92e'}" opacity=".35"/>`;
+      h+=holeSVG(f[k],RX,cy,20,k>=6);
     }
-    if(f[0]>0)h=`<circle cx="500" cy="345" r="28" fill="#2f63d6" opacity=".35"/>`+h;
     $('recHoles').innerHTML=h;
   };
   REC.draw(null);
@@ -792,7 +799,11 @@ function applySel(){
   if(!sel.length)sel=['ranad'];
   for(const I of INST)I.pn.hidden=!sel.includes(I.key);
   const multi=sel.length>1;
-  $('stage').classList.toggle('multi',multi);$('app').classList.toggle('multi',multi);$('stage').style.setProperty('--n',sel.length);
+  const others=sel.filter(k=>k!=='rec').length,side=multi&&sel.includes('rec')&&others>0;
+  $('stage').classList.toggle('multi',multi);$('app').classList.toggle('multi',multi);$('stage').classList.toggle('side',side);
+  $('stage').style.setProperty('--n',side?others:sel.length);
+  REC.pn.style.gridRow=side?`1 / span ${others}`:'';
+  if(side&&others===1)$('app').classList.remove('multi');
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',String(sel.includes(x.dataset.k))));
   $('sub').textContent=act().map(I=>I.name).join(' + ')+(multi?' · บรรเลงรวมวง':' · โหมดสอนหน้าห้อง');
   try{localStorage.setItem(KEY+'-insts',JSON.stringify(sel))}catch(e){}
