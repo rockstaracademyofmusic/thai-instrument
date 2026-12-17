@@ -165,12 +165,7 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
 .howb{border:0;border-radius:8px;background:#ffd35c;color:#3a2206;font:600 15px Kanit,sans-serif;padding:2px 12px;cursor:pointer}
 #pnW .tag{display:flex!important}
 .stage:not(.multi) .tag{display:none}
-.app.multi{height:auto;min-height:100dvh;grid-template-rows:auto auto auto auto}
-.stage.multi{grid-template-rows:none;grid-auto-rows:auto}
-.stage.multi>.pn{height:clamp(200px,calc((100dvh - 214px) / var(--n,2)),640px)}
-.stage.multi.side{grid-template-columns:minmax(0,1fr) minmax(280px,30%)}
-.stage.multi.side>#pnW{grid-column:2;height:auto;min-height:420px}
-@media(max-width:800px){.stage.multi.side{grid-template-columns:minmax(0,1fr)}.stage.multi.side>#pnW{grid-column:auto;grid-row:auto!important;height:clamp(420px,70vh,700px)}}
+.app.scroll{height:auto;min-height:100dvh;grid-template-rows:auto auto auto auto}
 .stage:not(.multi)>#pnW svg{max-width:1000px;margin:0 auto}
 .tick{position:sticky;top:0;z-index:5}
 .ctl{position:sticky;bottom:0;z-index:5}
@@ -218,7 +213,7 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
   <g id="tBars"></g><g id="tFx"></g><g id="tMal"></g>
 </svg></div>
 <div class="pn" id="pnW" hidden><div class="tag"><span>ขลุ่ยรีคอร์เดอร์</span><button class="howb" id="howBtn">วิธีเล่น · ตารางนิ้ว</button></div>
-<svg id="recSvg" viewBox="10 20 880 950" role="img" aria-label="ขลุ่ยรีคอร์เดอร์ แสดงตำแหน่งนิ้วที่ต้องปิดสำหรับโน้ตที่กำลังเป่า"></svg></div>
+<svg id="recSvg" viewBox="290 22 610 948" role="img" aria-label="ขลุ่ยรีคอร์เดอร์ แสดงตำแหน่งนิ้วที่ต้องปิดสำหรับโน้ตที่กำลังเป่า"></svg></div>
 <div class="pn" id="pnG" hidden><div class="tag"><span>ฆ้องวงใหญ่</span></div>
 <svg id="gong" viewBox="58 22 1084 712" role="img" aria-label="ฆ้องวงใหญ่ 16 ลูก กดที่ลูกฆ้องเพื่อตีได้">
   <g id="gFrame"></g><g id="gItems"></g><g id="gFx"></g><g id="gMal"></g>
@@ -464,11 +459,11 @@ function miniFing(v,w=46){ // ผังนิ้วแนวตั้งขน�
   const svg=$('recSvg'),Y=[262,330,398,512,580,648,716],RX=560;
   const fin=['ชี้','กลาง','นาง','ชี้','กลาง','นาง','ก้อย'];
   svg.innerHTML=`<defs><linearGradient id="recB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8956a"/><stop offset=".35" stop-color="#fff8e8"/><stop offset=".6" stop-color="#efdcb8"/><stop offset="1" stop-color="#9c7a50"/></linearGradient></defs>
-  <g id="recInfo"><rect x="30" y="300" width="250" height="300" rx="22" fill="#0b1630" stroke="#2c4680" stroke-width="2"/>
-   <text x="155" y="340" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0">กำลังเป่า</text>
-   <text id="recBig" x="155" y="465" text-anchor="middle" font-family="Kanit,sans-serif" font-size="120" font-weight="600" fill="#fff">–</text>
-   <text id="recWest" x="155" y="515" text-anchor="middle" font-family="Kanit,sans-serif" font-size="30" fill="#ffd35c"></text>
-   <text id="recNext" x="155" y="575" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0"></text></g>
+  <g id="recInfo"><rect x="300" y="520" width="190" height="280" rx="20" fill="#0b1630" stroke="#2c4680" stroke-width="2"/>
+   <text x="395" y="556" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0">กำลังเป่า</text>
+   <text id="recBig" x="395" y="680" text-anchor="middle" font-family="Kanit,sans-serif" font-size="112" font-weight="600" fill="#fff">–</text>
+   <text id="recWest" x="395" y="728" text-anchor="middle" font-family="Kanit,sans-serif" font-size="30" fill="#ffd35c"></text>
+   <text id="recNext" x="395" y="774" text-anchor="middle" font-family="Kanit,sans-serif" font-size="18" fill="#a9bbe0"></text></g>
   <g id="breath" opacity="0">${[-1,0,1].map(k=>`<path d="M${RX+k*20} 70 q-8 -12 0 -24 t0 -24" fill="none" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>
   <path d="M${RX-34} 200 L${RX-30} 96 Q${RX} 76 ${RX+30} 96 L${RX+34} 200Z" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
   <rect x="${RX-12}" y="150" width="24" height="18" rx="2" fill="#3a2a1e"/>
@@ -795,15 +790,34 @@ $('oct').addEventListener('change',e=>{$('handInfo').textContent=e.target.checke
 $('auto').addEventListener('change',()=>{const w=playing;stop();render(true);if(w)play()});
 $('loop').addEventListener('change',()=>{if(!playing)render(true)});
 $('lbl').addEventListener('change',e=>document.querySelectorAll('.lab').forEach(l=>l.style.display=e.target.checked?'':'none'));
+// จัดวางเครื่องดนตรีให้ใหญ่ที่สุดในจอเดียว: ลองจำนวนคอลัมน์ต่างๆ แล้วเลือกแบบที่ภาพรวมใหญ่สุด ขลุ่ยอยู่คอลัมน์ขวาเต็มความสูง
+RN.vb=[1144,528];TH.vb=[1144,528];GN.vb=[1084,712];REC.vb=[610,948];
+function layout(){
+  const st=$('stage'),app=$('app'),vis=act(),multi=vis.length>1,narrow=innerWidth<800;
+  st.style.gridTemplateColumns='';st.style.gridTemplateRows='';
+  INST.forEach((I,k)=>{I.pn.style.gridColumn='';I.pn.style.gridRow='';I.pn.style.height='';I.pn.style.order=k});
+  st.classList.toggle('multi',multi);app.classList.toggle('scroll',multi&&narrow);
+  if(!multi)return;
+  if(narrow){vis.forEach(I=>I.pn.style.height=I.wind?'min(85vh,700px)':'clamp(220px,52vw,360px)');return}
+  const W=st.clientWidth,H=st.clientHeight,gap=6,rec=vis.find(I=>I.wind),oth=vis.filter(I=>!I.wind);
+  const recW=rec?Math.round(Math.min(W*.4,H*REC.vb[0]/REC.vb[1]+12)):0,AW=W-recW-(rec?gap:0);
+  let best=null;
+  for(let c=1;c<=oth.length;c++){
+    const r=Math.ceil(oth.length/c),cw=(AW-gap*(c-1))/c,ch=(H-gap*(r-1))/r;let sc=0;
+    for(const I of oth){const k=Math.min(cw/I.vb[0],ch/I.vb[1]);sc+=k*k*I.vb[0]*I.vb[1]}
+    if(!best||sc>best.sc)best={c,r,sc};
+  }
+  st.style.gridTemplateColumns=`repeat(${best.c},minmax(0,1fr))`+(rec?` ${recW}px`:'');
+  st.style.gridTemplateRows=`repeat(${best.r},minmax(0,1fr))`;
+  const gapN=best.c*best.r-oth.length;if(gapN>0)oth[oth.length-1].pn.style.gridColumn=`span ${gapN+1}`; // แถวสุดท้ายไม่เต็ม ให้เครื่องสุดท้ายขยายเต็มแถว
+  if(rec){rec.pn.style.gridColumn=String(best.c+1);rec.pn.style.gridRow=`1 / span ${best.r}`}
+}
+addEventListener('resize',()=>layout());
 function applySel(){
   if(!sel.length)sel=['ranad'];
   for(const I of INST)I.pn.hidden=!sel.includes(I.key);
   const multi=sel.length>1;
-  const others=sel.filter(k=>k!=='rec').length,side=multi&&sel.includes('rec')&&others>0;
-  $('stage').classList.toggle('multi',multi);$('app').classList.toggle('multi',multi);$('stage').classList.toggle('side',side);
-  $('stage').style.setProperty('--n',side?others:sel.length);
-  REC.pn.style.gridRow=side?`1 / span ${others}`:'';
-  if(side&&others===1)$('app').classList.remove('multi');
+  layout();
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',String(sel.includes(x.dataset.k))));
   $('sub').textContent=act().map(I=>I.name).join(' + ')+(multi?' · บรรเลงรวมวง':' · โหมดสอนหน้าห้อง');
   try{localStorage.setItem(KEY+'-insts',JSON.stringify(sel))}catch(e){}
