@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ห้องเรียนดนตรีไทย</title>
-<meta name="claude:search" content="เครื่องมือสอนระนาดเอกและฆ้องวงใหญ่สำหรับเปิดบนจอหน้าห้องเรียน แสดงระนาดเอก ระนาดทุ้ม และฆ้องวงใหญ่แบบสมจริง ไฮไลต์ลูกที่ต้องตีพร้อมไม้ตีมือซ้ายมือขวาที่ขยับตามโน้ต รองรับการกรอเสียงแบบสลับมือ และแถบโน้ตไทยแถวเดียวที่วิ่งผ่านเส้นแดงตามจังหวะ ครูพิมพ์โน้ตเพลงเอง ตั้งเทมโป 60–150 BPM เลือกดูทีละเครื่องหรือบรรเลงรวมวง คล้ายแอปฝึกดนตรีไทยแบบ play-along หน้าแรกเป็นพื้นแดงชาดลายทองแบบไทย ให้เลือกเพลงจากคลังและเลือกเครื่องดนตรีที่จะแสดง">
+<meta name="claude:search" content="เครื่องมือสอนระนาดเอกและฆ้องวงใหญ่สำหรับเปิดบนจอหน้าห้องเรียน แสดงระนาดเอก ระนาดทุ้ม ฆ้องวงใหญ่แบบสมจริง และขลุ่ยรีคอร์เดอร์พร้อมผังนิ้ว ตารางนิ้วและวิธีเป่า ไฮไลต์ลูกที่ต้องตีพร้อมไม้ตีมือซ้ายมือขวาที่ขยับตามโน้ต รองรับการกรอเสียงแบบสลับมือ และแถบโน้ตไทยแถวเดียวที่วิ่งผ่านเส้นแดงตามจังหวะ ครูพิมพ์โน้ตเพลงเอง ตั้งเทมโป 60–150 BPM เลือกดูทีละเครื่องหรือบรรเลงรวมวง คล้ายแอปฝึกดนตรีไทยแบบ play-along หน้าแรกเป็นพื้นแดงชาดลายทองแบบไทย ให้เลือกเพลงจากคลังและเลือกเครื่องดนตรีที่จะแสดง">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap">
 <style>
@@ -88,6 +88,9 @@ button{cursor:pointer}
      <label class="ic"><input type="checkbox" name="inst" value="gong">
       <svg viewBox="0 0 170 78" aria-hidden="true"><path d="M20 74 A65 62 0 0 1 150 74" fill="none" stroke="#7a3d16" stroke-width="7"/><g id="miniG"></g></svg>
       <b>ฆ้องวงใหญ่</b><span>16 ลูก · ไม้นวม</span></label>
+     <label class="ic"><input type="checkbox" name="inst" value="rec">
+      <svg viewBox="0 0 170 78" aria-hidden="true"><path d="M14 30 L40 28 L40 50 L14 48 Q8 39 14 30Z" fill="#f3e6cc" stroke="#8a6a48" stroke-width="2"/><rect x="40" y="29" width="104" height="20" rx="4" fill="#f3e6cc" stroke="#8a6a48" stroke-width="2"/><path d="M144 29 L162 24 Q166 39 162 54 L144 49Z" fill="#f3e6cc" stroke="#8a6a48" stroke-width="2"/><g fill="#1d1410"><circle cx="62" cy="39" r="4.5"/><circle cx="76" cy="39" r="4.5"/><circle cx="90" cy="39" r="4.5"/><circle cx="108" cy="39" r="4.5"/><circle cx="122" cy="39" r="4.5"/><circle cx="134" cy="39" r="3.5"/></g><text x="85" y="72" text-anchor="middle" font-family="Kanit,sans-serif" font-size="13" fill="#e9cfa0">ปิด ● เปิด ○</text></svg>
+      <b>ขลุ่ยรีคอร์เดอร์</b><span>ตารางนิ้ว · วิธีเป่า</span></label>
     </div>
     <p id="instNote">แสดง 1 เครื่องดนตรี</p>
     <button class="start" id="startBtn">เริ่มบรรเลง ▶</button>
@@ -117,6 +120,7 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
     <button data-k="ranad" aria-pressed="true">ระนาดเอก</button>
     <button data-k="thum" aria-pressed="false">ระนาดทุ้ม</button>
     <button data-k="gong" aria-pressed="false">ฆ้องวงใหญ่</button>
+    <button data-k="rec" aria-pressed="false">ขลุ่ยรีคอร์เดอร์</button>
   </div>
   <div class="hb">
     <button class="btn" id="homeBtn">‹ หน้าแรก</button>
@@ -158,6 +162,8 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
 .tag{position:absolute;left:10px;top:8px;z-index:1;display:flex;gap:6px;font:600 15px Kanit,sans-serif}
 .tag span{background:#e9eef9;color:#13224a;border-radius:8px;padding:2px 10px}
 .pn[hidden]{display:none}
+.howb{border:0;border-radius:8px;background:#ffd35c;color:#3a2206;font:600 15px Kanit,sans-serif;padding:2px 12px;cursor:pointer}
+#pnW .tag{display:flex!important}
 .stage:not(.multi) .tag{display:none}
 .app.multi{height:auto;min-height:100dvh;grid-template-rows:auto auto auto auto}
 .stage.multi{grid-template-rows:none;grid-auto-rows:auto}
@@ -207,6 +213,8 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
   <rect x="1264" y="140" width="14" height="290" rx="7" fill="#1a0c06" stroke="#c9a46a" stroke-width="2.5"/>
   <g id="tBars"></g><g id="tFx"></g><g id="tMal"></g>
 </svg></div>
+<div class="pn" id="pnW" hidden><div class="tag"><span>ขลุ่ยรีคอร์เดอร์</span><button class="howb" id="howBtn">วิธีเล่น · ตารางนิ้ว</button></div>
+<svg id="recSvg" viewBox="20 -14 1260 414" role="img" aria-label="ขลุ่ยรีคอร์เดอร์ แสดงตำแหน่งนิ้วที่ต้องปิดสำหรับโน้ตที่กำลังเป่า"></svg></div>
 <div class="pn" id="pnG" hidden><div class="tag"><span>ฆ้องวงใหญ่</span></div>
 <svg id="gong" viewBox="58 22 1084 712" role="img" aria-label="ฆ้องวงใหญ่ 16 ลูก กดที่ลูกฆ้องเพื่อตีได้">
   <g id="gFrame"></g><g id="gItems"></g><g id="gFx"></g><g id="gMal"></g>
@@ -273,6 +281,32 @@ select{height:36px;border-radius:9px;border:1px solid var(--line);background:var
 .row .sp2{flex:1}
 #err{color:var(--red);font-size:15px;min-height:1em}
 </style>
+<style>
+.how{max-width:960px}
+.how h3{margin:8px 0 4px;font:600 19px Kanit,sans-serif;color:var(--gold)}
+.how ol{margin:0;padding-left:1.3em}.how li{margin:3px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.steps div{background:var(--bg);border-radius:12px;padding:10px 14px}
+.fgrid{display:flex;flex-wrap:wrap;gap:8px}
+.fc{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg);border-radius:12px;padding:8px 6px;min-width:68px;cursor:pointer;border:1px solid var(--line)}
+.fc:hover{border-color:var(--gold)}
+.fc b{font:600 22px Kanit,sans-serif}.fc span{font-size:13px;color:var(--mute)}
+</style>
+<div class="ov" id="howOv" role="dialog" aria-modal="true" aria-labelledby="howT">
+  <div class="dlg how">
+    <h2 id="howT">ขลุ่ยรีคอร์เดอร์ · วิธีเล่นและตารางนิ้ว</h2>
+    <div class="steps">
+      <div><h3>1. จับขลุ่ย</h3><ol><li>มือซ้ายอยู่บน มือขวาอยู่ล่าง</li><li>โป้งซ้ายปิดรูหลัง</li><li>นิ้วชี้ กลาง นาง ซ้าย ปิดรู 1–3</li><li>นิ้วชี้ กลาง นาง ก้อย ขวา ปิดรู 4–7 โป้งขวารองใต้ขลุ่ย</li></ol></div>
+      <div><h3>2. ท่าทาง</h3><ol><li>นั่งหรือยืนหลังตรง ไหล่สบาย</li><li>ถือขลุ่ยทำมุมประมาณ 45° กับลำตัว</li><li>อมปากเป่าเบาๆ ด้วยริมฝีปาก ไม่ใช้ฟันกัด</li></ol></div>
+      <div><h3>3. การเป่า</h3><ol><li>เป่าลมเบาและสม่ำเสมอ เหมือนเป่าไอร้อนออกจากปาก</li><li>เสียงต่ำ (ด ร) ใช้ลมเบามาก</li><li>เสียงสูง ใช้ลมแรงขึ้นเล็กน้อย</li></ol></div>
+      <div><h3>4. การใช้ลิ้น</h3><ol><li>เริ่มทุกโน้ตด้วยลิ้นแตะหลังฟันบน พูดว่า “ตู”</li><li>โน้ตเดียวกันติดกัน ให้แตะลิ้นใหม่ทุกครั้ง</li><li>ปิดรูให้สนิทด้วยบริเวณนุ่มของปลายนิ้ว ถ้าเสียงแหลมแตก แปลว่ารูยังปิดไม่สนิท</li></ol></div>
+    </div>
+    <h3>ตารางนิ้ว (กดเพื่อฟังเสียง)</h3>
+    <p style="margin:0;color:var(--mute);font-size:14px">ด้านบนสุดคือรูหลัง (โป้งซ้าย) ● ปิด ○ เปิด ◐ เปิดครึ่ง · เส้นแดงแบ่งมือซ้าย/มือขวา · โน้ต ฟ ใช้นิ้วแบบบาโรก</p>
+    <div class="fgrid" id="fgrid"></div>
+    <div class="row"><button class="btn pri" id="howClose">ปิด</button></div>
+  </div>
+</div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlgT">
   <div class="dlg">
     <h2 id="dlgT">แก้ไขโน้ตเพลง</h2>
@@ -298,6 +332,7 @@ select{height:36px;border-radius:9px;border:1px solid var(--line);background:var
 const NOTES={'ด':0,'ร':1,'ม':2,'ฟ':3,'ซ':4,'ล':5,'ท':6};
 const LET=['ด','ร','ม','ฟ','ซ','ล','ท'];
 const DEMOS=[
+ {title:'เพลงตัวอย่างขลุ่ย · Twinkle Twinkle Little Star',text:'ท่อน 1\nดดซซ ลลซ- ฟฟมม รรด-\nท่อน 2\nซซฟฟ มมร- ซซฟฟ มมร-\nท่อน 3\nดดซซ ลลซ- ฟฟมม รรด-'},
  {title:'แบบฝึกที่ 1 · ไล่เสียงขึ้นลง',text:'ท่อน 1\n---ด ---ร ---ม ---ฟ ---ซ ---ล ---ท ---ดํ\n---ดํ ---ท ---ล ---ซ ---ฟ ---ม ---ร ---ด'},
  {title:'แบบฝึกที่ 2 · ตีเก็บ',text:'ท่อน 1\nดรมฟ ซลทดํ ดํทลซ ฟมรด\nรมฟซ ลทดํรํ รํดํทล ซฟมร\nท่อน 2\nดมซม ดมซม รฟลฟ รฟลฟ\nมซทซ มซทซ ดมซม ด---'},
  {title:'แบบฝึกที่ 3 · ตีโปร่ง',text:'ท่อน 1\n-ซ-ล -ท-ดํ -ล-ท -ดํ-รํ\n-ดํ-ท -ล-ซ -ฟ-ม -ร-ด'},
@@ -401,14 +436,95 @@ GN.mal={L:{el:mk('g',{class:'mal'},$('gMal')),at:4},R:{el:mk('g',{class:'mal'},$
 GN.mal.L.el.innerHTML=handG.replace('CLR','#2f63d6');
 GN.mal.R.el.innerHTML=handG.replace('CLR','#c98f1c');
 
-const INST=[RN,TH,GN];
-RN.pn=$('pnR');TH.pn=$('pnT');GN.pn=$('pnG');
+/* ================= ขลุ่ยรีคอร์เดอร์ (โซปราโน) ================= */
+// ตารางนิ้วแบบบาโรก: [โป้งซ้าย(รูหลัง), 1,2,3 = มือซ้าย, 4,5,6,7 = มือขวา] 1=ปิด 0=เปิด .5=เปิดครึ่ง (เปิดช่องเล็กๆ ที่รูหลัง)
+const FING={7:[1,1,1,1,1,1,1,1],8:[1,1,1,1,1,1,1,0],9:[1,1,1,1,1,1,0,0],10:[1,1,1,1,1,0,1,1],11:[1,1,1,1,0,0,0,0],12:[1,1,1,0,0,0,0,0],13:[1,1,0,0,0,0,0,0],
+ 14:[1,0,1,0,0,0,0,0],15:[0,0,1,0,0,0,0,0],16:[.5,1,1,1,1,1,0,0],17:[.5,1,1,1,1,0,1,0],18:[.5,1,1,1,0,0,0,0],19:[.5,1,1,0,0,0,0,0]};
+const WEST=['C','D','E','F','G','A','B'];
+const REC={key:'rec',name:'ขลุ่ยรีคอร์เดอร์',wind:true,lo:7,hi:19,items:[],pn:null};
+REC.fit=v=>{while(v>REC.hi)v-=7;while(v<REC.lo)v+=7;return v};
+REC.freq=v=>{const o=Math.floor(v/7)-1,d=v%7;return 523.25*Math.pow(2,([0,2,4,5,7,9,11][d]+12*o)/12)}; // ระบบเสียงสากล C เมเจอร์
+const noteName=v=>`${LET[v%7]}${v>=14?'ํ':''} · ${WEST[v%7]}${Math.floor(v/7)+4}`;
+function holeSVG(st,cx,cy,r,dbl){ // วาดรูนิ้ว ปิด/เปิด/ครึ่ง
+  const dk='#1d1410',op='#fffaf0',ln='#5b4636';
+  if(dbl){const a=holeSVG(st,cx-r*.45,cy,r*.5),b=holeSVG(st,cx+r*.55,cy,r*.38);return a+b}
+  if(st===.5)return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${op}" stroke="${ln}" stroke-width="2.5"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 0 ${cx} ${cy+r}Z" fill="${dk}"/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${st?dk:op}" stroke="${ln}" stroke-width="2.5"/>`;
+}
+function miniFing(v,w=46){ // ผังนิ้วแนวตั้งขนาดเล็ก สำหรับตาราง
+  const f=FING[v],ys=[14,34,52,70,94,112,130,148];let h=`<svg viewBox="0 0 ${w} 162" width="${w}" height="162" aria-hidden="true"><rect x="${w/2-9}" y="4" width="18" height="154" rx="8" fill="#f3e6cc" stroke="#8a6a48"/>`;
+  h+=holeSVG(f[0],8,ys[0],6);for(let k=1;k<8;k++)h+=holeSVG(f[k],w/2,ys[k],6,k>=6);
+  return h+`<line x1="${w/2-13}" y1="82" x2="${w/2+13}" y2="82" stroke="#c0392b" stroke-width="2"/></svg>`;
+}
+{
+  const svg=$('recSvg'),X=[560,640,720,860,940,1020,1100];
+  svg.innerHTML=`<defs><linearGradient id="recB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e8"/><stop offset=".45" stop-color="#efdcb8"/><stop offset="1" stop-color="#b8956a"/></linearGradient></defs>
+  <g id="recInfo"><rect x="30" y="40" width="250" height="300" rx="22" fill="#0b1630" stroke="#2c4680" stroke-width="2"/>
+   <text x="155" y="80" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0">กำลังเป่า</text>
+   <text id="recBig" x="155" y="205" text-anchor="middle" font-family="Kanit,sans-serif" font-size="120" font-weight="600" fill="#fff">–</text>
+   <text id="recWest" x="155" y="255" text-anchor="middle" font-family="Kanit,sans-serif" font-size="30" fill="#ffd35c"></text>
+   <text id="recNext" x="155" y="315" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="#a9bbe0"></text></g>
+  <g id="breath" opacity="0">${[0,1,2].map(k=>`<path d="M${300+k*0} ${172+k*18} q12 -8 24 0 t24 0" fill="none" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>
+  <path d="M352 168 L470 160 L470 240 L352 232 Q338 200 352 168Z" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
+  <rect x="440" y="166" width="22" height="14" rx="2" fill="#3a2a1e"/>
+  <rect x="468" y="158" width="18" height="84" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
+  <rect x="484" y="164" width="680" height="72" rx="10" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
+  <rect x="780" y="160" width="16" height="80" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
+  <path d="M1160 164 L1250 146 Q1270 200 1250 254 L1160 236Z" fill="url(#recB)" stroke="#8a6a48" stroke-width="2.5"/>
+  <rect x="1160" y="158" width="16" height="84" rx="5" fill="#a77a4a" stroke="#6b4a2a"/>
+  <text x="640" y="120" text-anchor="middle" font-family="Kanit,sans-serif" font-size="24" font-weight="600" fill="#9fc0ff">มือซ้าย</text>
+  <text x="980" y="120" text-anchor="middle" font-family="Kanit,sans-serif" font-size="24" font-weight="600" fill="#ffd35c">มือขวา</text>
+  <path d="M545 132 h190 M845 132 h270" stroke-width="3" stroke-linecap="round" fill="none" stroke="#ffffff55"/>
+  ${['ชี้','กลาง','นาง','ชี้','กลาง','นาง','ก้อย'].map((t,k)=>`<text x="${X[k]}" y="${k<3?290:290}" text-anchor="middle" font-family="Kanit,sans-serif" font-size="20" fill="${k<3?'#9fc0ff':'#ffd35c'}">${t}</text><text x="${X[k]}" y="316" text-anchor="middle" font-family="Kanit,sans-serif" font-size="16" fill="#a9bbe0">รู ${k+1}</text>`).join('')}
+  <g id="recHoles"></g>
+  <text x="500" y="378" font-family="Kanit,sans-serif" font-size="18" fill="#a9bbe0">รูหลัง = นิ้วโป้งซ้าย</text>
+  <g font-family="Kanit,sans-serif" font-size="16" fill="#cfd9ee"><circle cx="760" cy="372" r="9" fill="#1d1410" stroke="#fff"/><text x="776" y="378">ปิด</text><circle cx="830" cy="372" r="9" fill="#fffaf0" stroke="#5b4636"/><text x="846" y="378">เปิด</text><circle cx="910" cy="372" r="9" fill="#fffaf0" stroke="#5b4636"/><path d="M910 363A9 9 0 0 0 910 381Z" fill="#1d1410"/><text x="926" y="378">เปิดครึ่ง</text></g>`;
+  REC.draw=v=>{
+    const f=v==null?[0,0,0,0,0,0,0,0]:FING[v];
+    let h=`<rect x="472" y="330" width="56" height="2" fill="none"/>`+holeSVG(f[0],500,345,17);
+    h+=`<path d="M500 328 L500 240" stroke="#ffffff44" stroke-dasharray="4 5"/>`;
+    for(let k=1;k<8;k++){
+      const cx=X[k-1],on=f[k]>0;
+      if(on)h+=`<circle cx="${cx}" cy="200" r="34" fill="${k<4?'#2f63d6':'#e0a92e'}" opacity=".35"/>`;
+      h+=holeSVG(f[k],cx,200,20,k>=6);
+    }
+    if(f[0]>0)h=`<circle cx="500" cy="345" r="28" fill="#2f63d6" opacity=".35"/>`+h;
+    $('recHoles').innerHTML=h;
+  };
+  REC.draw(null);
+}
+REC.showNote=(v,dur)=>{
+  v=REC.fit(v);REC.draw(v);
+  $('recBig').textContent=LET[v%7]+(v>=14?'ํ':'');$('recWest').textContent=WEST[v%7]+(Math.floor(v/7)+4);
+  const b=$('breath');try{b.getAnimations().forEach(a=>a.cancel());b.animate([{opacity:0,transform:'translateX(0)'},{opacity:1,offset:.15},{opacity:.8,transform:'translateX(-14px)',offset:.85},{opacity:0}],{duration:Math.max(200,dur*1000)})}catch(e){}
+};
+REC.next=v=>{$('recNext').textContent=v==null?'':'ถัดไป: '+noteName(REC.fit(v))};
+// เสียงขลุ่ย: ลมผ่านปากนกหวีด เสียงเกือบเป็นไซน์ มีฮาร์มอนิกเบาๆ เสียงลมและเสียงแตะลิ้น "ตู" ตอนต้นโน้ต
+let breathBuf=null;
+REC.blow=(v,t,dur,dest,vib)=>{
+  v=REC.fit(v);const f=REC.freq(v);dur=Math.max(.12,dur);
+  if(!breathBuf){breathBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=breathBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const env=ctx.createGain(),end=t+dur;
+  env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(1,t+.035);env.gain.setValueAtTime(1,end-.05);env.gain.linearRampToValueAtTime(0,end);
+  env.connect(dest);
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.2;lg.gain.setValueAtTime(0,t);
+  if(dur>.5||vib)lg.gain.linearRampToValueAtTime(f*(vib?.012:.004),t+Math.min(.5,dur*.6));
+  lfo.connect(lg);lfo.start(t);lfo.stop(end+.05);
+  for(const [r,a] of [[1,.2],[2,.045],[3,.025]]){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*r;lg.connect(o.frequency);g.gain.value=a;o.connect(g);g.connect(env);o.start(t);o.stop(end+.05)}
+  const n=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();n.buffer=breathBuf;n.loop=true;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=2.5;ng.gain.value=.05;
+  n.connect(bp);bp.connect(ng);ng.connect(env);n.start(t);n.stop(end+.05);
+  click(t,2600,1.4,.07,dest); // เสียงแตะลิ้น
+};
+
+const INST=[RN,TH,GN,REC];
+RN.pn=$('pnR');TH.pn=$('pnT');GN.pn=$('pnG');REC.pn=$('pnW');
+const pct=()=>act().filter(I=>!I.wind),wnd=()=>act().filter(I=>I.wind);
 let sel=['ranad'];
 const act=()=>INST.filter(I=>sel.includes(I.key));
 
 /* ---------- ไม้ตี / ภาพ ---------- */
 function place(I,h,i,dur){const m=I.mal[h];m.at=i;m.el.style.transitionDuration=(dur??.14)+'s';m.el.style.transform=I.pos(i)}
-for(const I of INST){place(I,'L',I.mal.L.at,0);place(I,'R',I.mal.R.at,0)}
+for(const I of INST)if(I.mal){place(I,'L',I.mal.L.at,0);place(I,'R',I.mal.R.at,0)}
 function strike(I,h,i,soft,ms){
   place(I,h,i,soft?.03:.06);
   const sw=I.mal[h].el.firstElementChild,k=I.kick*(soft?.45:1);
@@ -563,28 +679,30 @@ let rollUntil=0;
 function nextNoteFrom(i){for(let k=i+1;k<flat.length;k++)if(flat[k].n)return k;return -1}
 function preview(i){
   for(const I of INST)I.items.forEach(b=>b.g.classList.remove('nx'));
-  const k=nextNoteFrom(i);if(k<0)return null;
+  const k=nextNoteFrom(i);if(k<0){for(const W of wnd())W.next(null);return null}
   const n=flat[k].n,res=[];
-  for(const I of act()){const h=hands(I,n.v,isRoll(k));I.items[h.R].g.classList.add('nx');if(h.L!==null)I.items[h.L].g.classList.add('nx');res.push([I,h])}
+  for(const W of wnd())W.next(n.v);
+  for(const I of pct()){const h=hands(I,n.v,isRoll(k));I.items[h.R].g.classList.add('nx');if(h.L!==null)I.items[h.L].g.classList.add('nx');res.push([I,h])}
   return res;
 }
 function show(i,sound){
   idx=i;mark(i);
   const f=flat[i];
   if(f.n){
+    for(const W of wnd()){const dur=sd()*(1+holdAt(i))-.04;if(sound){audio();W.blow(f.n.v,ctx.currentTime,dur,master,isRoll(i))}W.showNote(f.n.v,dur)}
     if(isRoll(i)){
       const dur=sd()*(1+holdAt(i))-.04;
       rollUntil=performance.now()+dur*1000;
       if(sound){ // เล่นทีละโน้ต: กรอทันที
         audio();const t0=ctx.currentTime;
-        for(const I of act())for(const s of rollPlan(I,f.n.v,t0,dur)){
+        for(const I of pct())for(const s of rollPlan(I,f.n.v,t0,dur)){
           I.snd(I.lo+s.i,s.t,s.vel,master);
           setTimeout(()=>strike(I,s.h,s.i,s.vel<.95,rollMs()),(s.t-t0)*1000);
         }
       }
     }else{
       if(sound)audio();
-      for(const I of act()){
+      for(const I of pct()){
         const h=hands(I,f.n.v,false);
         if(sound){const t=ctx.currentTime;I.snd(I.lo+h.R,t,1,master);if(h.L!==null)I.snd(I.lo+h.L,t,.85,master)}
         strike(I,'R',h.R);if(h.L!==null)strike(I,'L',h.L);
@@ -604,10 +722,11 @@ function sched(){
   while(playing&&nextT<ctx.currentTime+.12){
     const f=flat[sIdx];
     if(f.n){
+      for(const W of wnd())W.blow(f.n.v,nextT,sd()*(1+holdAt(sIdx))-.04,bus,isRoll(sIdx));
       if(isRoll(sIdx)){
         const dur=sd()*(1+holdAt(sIdx))-.04;
-        for(const I of act())for(const s of rollPlan(I,f.n.v,nextT,dur)){I.snd(I.lo+s.i,s.t,s.vel,bus);q.push({t:s.t,I,s})}
-      }else for(const I of act()){const h=hands(I,f.n.v,false);I.snd(I.lo+h.R,nextT,1,bus);if(h.L!==null)I.snd(I.lo+h.L,nextT,.85,bus)}
+        for(const I of pct())for(const s of rollPlan(I,f.n.v,nextT,dur)){I.snd(I.lo+s.i,s.t,s.vel,bus);q.push({t:s.t,I,s})}
+      }else for(const I of pct()){const h=hands(I,f.n.v,false);I.snd(I.lo+h.R,nextT,1,bus);if(h.L!==null)I.snd(I.lo+h.L,nextT,.85,bus)}
     }
     if($('met').checked)tick(nextT,f.si===0);
     q.push({t:nextT,i:sIdx});added=true;
@@ -685,6 +804,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   applySel();
 }));
 for(const I of INST){
+  if(I.wind)continue;
   I.items[0].g.parentNode.addEventListener('pointerdown',e=>{
     const g=e.target.closest('.it');if(!g)return;
     const i=+g.dataset.i;audio();I.snd(I.lo+i,ctx.currentTime,1,master);
@@ -692,13 +812,18 @@ for(const I of INST){
   });
 }
 document.addEventListener('keydown',e=>{
-  if($('ov').classList.contains('show')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if($('ov').classList.contains('show')||$('howOv').classList.contains('show')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.code==='Space'){e.preventDefault();playing?stop():play()}
   else if(e.key==='ArrowRight'){e.preventDefault();$('nextBtn').click()}
   else if(e.key==='ArrowLeft'){e.preventDefault();$('prevBtn').click()}
 });
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();const p=$('pop');p.hidden=!p.hidden;$('setBtn').setAttribute('aria-expanded',String(!p.hidden))});
 document.addEventListener('click',e=>{const p=$('pop');if(!p.hidden&&!p.contains(e.target)&&e.target.id!=='setBtn'){p.hidden=true;$('setBtn').setAttribute('aria-expanded','false')}});
+$('fgrid').innerHTML=Object.keys(FING).map(v=>`<button class="fc" data-v="${v}">${miniFing(+v)}<b>${LET[v%7]}${v>=14?'ํ':''}</b><span>${WEST[v%7]}${Math.floor(v/7)+4}</span></button>`).join('');
+$('fgrid').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;audio();REC.blow(+b.dataset.v,ctx.currentTime,.9,master);REC.showNote(+b.dataset.v,.9)});
+$('howBtn').addEventListener('click',()=>{stop();$('howOv').classList.add('show')});
+$('howClose').addEventListener('click',()=>$('howOv').classList.remove('show'));
+$('howOv').addEventListener('click',e=>{if(e.target.id==='howOv')$('howOv').classList.remove('show')});
 $('fsBtn').addEventListener('click',()=>{
   try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}
 });
@@ -724,7 +849,7 @@ function pick(id){curId=id;const s=allSongs().find(x=>x.id===id);if(s)load(s);tr
 function listSongs(){
   $('songList').innerHTML=allSongs().map(s=>{
     const p=parse(s.text).lines,m=p.reduce((a,l)=>a+l.ms.length,0);
-    return `<div class="sg" role="button" tabindex="0" data-id="${esc(s.id)}" aria-pressed="${s.id===curId}"><div class="tt"><b>${esc(s.title||'ไม่มีชื่อเพลง')}</b><span>${p.length} บรรทัด · ${m} ห้อง</span></div>${s.demo?'<span class="tag2">แบบฝึก</span>':`<span class="act"><u data-a="edit">แก้ไข</u><u data-a="del">${delArm===s.id?'ยืนยันลบ':'ลบ'}</u></span>`}</div>`;
+    return `<div class="sg" role="button" tabindex="0" data-id="${esc(s.id)}" aria-pressed="${s.id===curId}"><div class="tt"><b>${esc(s.title||'ไม่มีชื่อเพลง')}</b><span>${p.length} บรรทัด · ${m} ห้อง</span></div>${s.demo?`<span class="tag2">${s.title.startsWith('เพลง')?'เพลงตัวอย่าง':'แบบฝึก'}</span>`:`<span class="act"><u data-a="edit">แก้ไข</u><u data-a="del">${delArm===s.id?'ยืนยันลบ':'ลบ'}</u></span>`}</div>`;
   }).join('');
 }
 $('songList').addEventListener('click',e=>{
