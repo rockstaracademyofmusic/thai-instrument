@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ห้องเรียนดนตรีไทย</title>
-<meta name="claude:search" content="เครื่องมือสอนระนาดเอกและฆ้องวงใหญ่สำหรับเปิดบนจอหน้าห้องเรียน แสดงระนาดเอก ระนาดทุ้ม ฆ้องวงใหญ่ และขิมแบบสมจริง ไฮไลต์ลูกที่ต้องตีพร้อมไม้ตีมือซ้ายมือขวาที่ขยับตามโน้ต รองรับการกรอเสียงแบบสลับมือ และแถบโน้ตไทยแถวเดียวที่วิ่งผ่านเส้นแดงตามจังหวะ ครูพิมพ์โน้ตเพลงเอง ตั้งเทมโป 60–150 BPM เลือกดูทีละเครื่องหรือบรรเลงรวมวง คล้ายแอปฝึกดนตรีไทยแบบ play-along หน้าแรกเป็นพื้นแดงชาดลายทองแบบไทย ให้เลือกเพลงจากคลังและเลือกเครื่องดนตรีที่จะแสดง">
+<meta name="claude:search" content="เครื่องมือสอนระนาดเอกและฆ้องวงใหญ่สำหรับเปิดบนจอหน้าห้องเรียน แสดงระนาดเอก ระนาดทุ้ม และฆ้องวงใหญ่แบบสมจริง ไฮไลต์ลูกที่ต้องตีพร้อมไม้ตีมือซ้ายมือขวาที่ขยับตามโน้ต รองรับการกรอเสียงแบบสลับมือ และแถบโน้ตไทยแถวเดียวที่วิ่งผ่านเส้นแดงตามจังหวะ ครูพิมพ์โน้ตเพลงเอง ตั้งเทมโป 60–150 BPM เลือกดูทีละเครื่องหรือบรรเลงรวมวง คล้ายแอปฝึกดนตรีไทยแบบ play-along หน้าแรกเป็นพื้นแดงชาดลายทองแบบไทย ให้เลือกเพลงจากคลังและเลือกเครื่องดนตรีที่จะแสดง">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap">
 <style>
@@ -49,7 +49,7 @@ button{cursor:pointer}
 .sg .act u{text-decoration:none;font:500 14px Kanit,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid currentColor;opacity:.85}
 .sg .tag2{font:500 12px Kanit,sans-serif;padding:2px 8px;border-radius:20px;background:#00000026}
 .hbtn{margin-top:12px;min-height:44px;width:100%;border-radius:12px;border:1.5px dashed #e2b55288;background:transparent;color:#ffe2a6;font:500 16px Kanit,sans-serif}
-.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .ic{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px 12px;border-radius:16px;border:1.5px solid #e2b55240;background:#ffffff0a;cursor:pointer;text-align:center}
 .ic input{position:absolute;opacity:0;pointer-events:none}
 .ic svg{width:100%;max-width:170px;height:78px}
@@ -82,15 +82,12 @@ button{cursor:pointer}
       <svg viewBox="0 0 170 78" aria-hidden="true"><rect x="8" y="12" width="4" height="54" rx="2" fill="#1a0c06" stroke="#c9a46a"/><rect x="158" y="18" width="4" height="44" rx="2" fill="#1a0c06" stroke="#c9a46a"/>
        <g id="miniR"></g></svg>
       <b>ระนาดเอก</b><span>22 ลูก · ไม้แข็ง</span></label>
-     <label class="ic"><input type="checkbox" name="inst" value="gong">
-      <svg viewBox="0 0 170 78" aria-hidden="true"><path d="M20 74 A65 62 0 0 1 150 74" fill="none" stroke="#7a3d16" stroke-width="7"/><g id="miniG"></g></svg>
-      <b>ฆ้องวงใหญ่</b><span>16 ลูก · ไม้นวม</span></label>
      <label class="ic"><input type="checkbox" name="inst" value="thum">
       <svg viewBox="0 0 170 78" aria-hidden="true"><rect x="6" y="14" width="4" height="52" rx="2" fill="#1a0c06" stroke="#c9a46a"/><rect x="160" y="18" width="4" height="46" rx="2" fill="#1a0c06" stroke="#c9a46a"/><g id="miniT"></g></svg>
       <b>ระนาดทุ้ม</b><span>17 ลูก · ไม้นวม</span></label>
-     <label class="ic"><input type="checkbox" name="inst" value="khim">
-      <svg viewBox="0 0 170 78" aria-hidden="true"><path d="M10 72 L160 72 L140 8 L30 8 Z" fill="#e8d2a0" stroke="#5a2a10" stroke-width="4"/><g id="miniK"></g></svg>
-      <b>ขิม</b><span>7 หย่อง · 3 ช่วงเสียง</span></label>
+     <label class="ic"><input type="checkbox" name="inst" value="gong">
+      <svg viewBox="0 0 170 78" aria-hidden="true"><path d="M20 74 A65 62 0 0 1 150 74" fill="none" stroke="#7a3d16" stroke-width="7"/><g id="miniG"></g></svg>
+      <b>ฆ้องวงใหญ่</b><span>16 ลูก · ไม้นวม</span></label>
     </div>
     <p id="instNote">แสดง 1 เครื่องดนตรี</p>
     <button class="start" id="startBtn">เริ่มบรรเลง ▶</button>
@@ -120,7 +117,6 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
     <button data-k="ranad" aria-pressed="true">ระนาดเอก</button>
     <button data-k="thum" aria-pressed="false">ระนาดทุ้ม</button>
     <button data-k="gong" aria-pressed="false">ฆ้องวงใหญ่</button>
-    <button data-k="khim" aria-pressed="false">ขิม</button>
   </div>
   <div class="hb">
     <button class="btn" id="homeBtn">‹ หน้าแรก</button>
@@ -190,8 +186,6 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
     <linearGradient id="wood2" x1="0" x2="1">
       <stop offset="0" stop-color="#6b3f1c"/><stop offset=".2" stop-color="#a9743f"/><stop offset=".5" stop-color="#d1a06a"/><stop offset=".8" stop-color="#a06b38"/><stop offset="1" stop-color="#5e3517"/>
     </linearGradient>
-    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e2b6"/><stop offset="1" stop-color="#ddbf86"/></linearGradient>
-    <linearGradient id="frameK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a16"/><stop offset="1" stop-color="#3a1608"/></linearGradient>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9 0.012" numOctaves="2" seed="7" result="t"/>
       <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0" result="a"/>
@@ -216,10 +210,6 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
 <div class="pn" id="pnG" hidden><div class="tag"><span>ฆ้องวงใหญ่</span></div>
 <svg id="gong" viewBox="58 22 1084 712" role="img" aria-label="ฆ้องวงใหญ่ 16 ลูก กดที่ลูกฆ้องเพื่อตีได้">
   <g id="gFrame"></g><g id="gItems"></g><g id="gFx"></g><g id="gMal"></g>
-</svg></div>
-<div class="pn" id="pnK" hidden><div class="tag"><span>ขิม</span></div>
-<svg id="khim" viewBox="70 30 1260 590" role="img" aria-label="ขิม 7 หย่อง 3 ช่วงเสียง กดที่สายเพื่อตีได้">
-  <g id="kFrame"></g><g id="kItems"></g><g id="kFx"></g><g id="kMal"></g>
 </svg></div>
 </section>
 
@@ -368,50 +358,6 @@ TH.mal={L:{el:mk('g',{class:'mal'},$('tMal')),at:3},R:{el:mk('g',{class:'mal'},$
 TH.mal.L.el.innerHTML=handR(-140,'#2f63d6','#fff','มือซ้าย',-1,24,'url(#pad)',8);
 TH.mal.R.el.innerHTML=handR(66,'#e0a92e','#2a1608','มือขวา',1,24,'url(#pad)',8);
 
-/* ================= ขิม ================= */
-// ขิม 7 หย่อง: สาย 7 คู่ขึง ขวางด้วยหย่อง 2 แถว แบ่งเป็น 3 ช่วง ซ้าย (ต่ำ) · กลาง · ขวา (สูง)
-// แต่ละช่วงไล่เสียงจากล่างขึ้นบน (แบบย่อสำหรับสอน ผังเสียงจริงของขิมแต่ละตัวอาจต่างกัน)
-const KH={key:'khim',name:'ขิม',lo:4,hi:24,items:[],fx:$('kFx'),kick:-10,ring:[8,36]};
-{
-  const f=$('kFrame');
-  const BL=[100,580],BR=[1300,580],TL=[250,70],TR=[1150,70];
-  const edge=(y,side)=>{const t=(580-y)/510;return side?BR[0]+(TR[0]-BR[0])*t:BL[0]+(TL[0]-BL[0])*t};
-  mk('path',{d:`M${BL[0]-34} ${BL[1]+26} L${BR[0]+34} ${BR[1]+26} L${TR[0]+24} ${TR[1]-24} L${TL[0]-24} ${TL[1]-24} Z`,fill:'url(#frameK)',stroke:'#1a0904','stroke-width':3},f);
-  mk('path',{d:`M${BL[0]} ${BL[1]} L${BR[0]} ${BR[1]} L${TR[0]} ${TR[1]} L${TL[0]} ${TL[1]} Z`,fill:'url(#board)',filter:'url(#grain)'},f);
-  mk('path',{d:`M${BL[0]-34} ${BL[1]+26} L${BR[0]+34} ${BR[1]+26}`,stroke:'#e2b552','stroke-width':3},f);
-  for(const [cx,cy] of [[560,150],[840,150]]){ // ช่องเสียงลายดอก
-    mk('circle',{cx,cy,r:30,fill:'#5a2c10',opacity:.85},f);
-    for(let k=0;k<8;k++){const a=k*Math.PI/4;mk('circle',{cx:cx+18*Math.cos(a),cy:cy+18*Math.sin(a),r:6,fill:'#e2c68e'},f)}
-    mk('circle',{cx,cy,r:7,fill:'#e2c68e'},f);
-  }
-  KH.ys=[];for(let k=0;k<7;k++)KH.ys.push(530-k*70);
-  for(const y of KH.ys){
-    const x0=edge(y,0)+6,x1=edge(y,1)-6;
-    for(const d of [-4,0,4])mk('line',{x1:x0,y1:y+d,x2:x1,y2:y+d,stroke:'#8d8778','stroke-width':1.6},f);
-    mk('circle',{cx:x0+4,cy:y,r:5,fill:'#c9c2b2',stroke:'#5b5547'},f);
-    mk('circle',{cx:x1-4,cy:y,r:5,fill:'#c9c2b2',stroke:'#5b5547'},f);
-    for(const bx of [505,895])mk('rect',{x:bx-8,y:y-14,width:16,height:28,rx:3,fill:'#4a2410',stroke:'#e2b552','stroke-width':1.2},f);
-  }
-  [['ซ้าย',330],['กลาง',700],['ขวา',1070]].forEach(([t,x])=>{const e=mk('text',{x,y:612,'text-anchor':'middle','font-family':'Kanit,sans-serif','font-size':22,'font-weight':600,fill:'#e2b552'},f);e.textContent=t});
-}
-for(let i=0;i<21;i++){
-  const col=Math.floor(i/7),k=i%7,x=[330,700,1070][col],y=KH.ys[k],v=KH.lo+i;
-  const g=mk('g',{class:'it','data-i':i},$('kItems'));
-  mk('rect',{x:x-70,y:y-22,width:140,height:44,fill:'transparent'},g);
-  const gl=mk('rect',{x:x-80,y:y-9,width:160,height:18,rx:9,fill:'url(#hot)',class:'gl'},g);
-  mk('rect',{x:x-82,y:y-20,width:164,height:40,rx:10,fill:'none',stroke:'#ffd35c','stroke-width':3.5,'stroke-dasharray':'9 6',class:'ol'},g);
-  mk('circle',{cx:x,cy:y,r:5,fill:'#3a1a0c'},g);
-  const lg=mk('g',{class:'lab'},g);
-  mk('rect',{x:x-62,y:y-16,width:30,height:32,rx:8,fill:'url(#tab)',stroke:'#6b3a17','stroke-width':1.5},lg);
-  mk('text',{x:x-47,y:y+8,'text-anchor':'middle','font-family':'Kanit,sans-serif','font-size':20,'font-weight':600,fill:'#3a1a0c'},lg).textContent=LET[v%7];
-  KH.items.push({g,gl,x,y,v});
-}
-KH.pos=i=>`translate(${KH.items[i].x}px,${KH.items[i].y}px)`;
-KH.side=i=>i<7?'L':i>=14?'R':(i%7<4?'L':'R');
-KH.mal={L:{el:mk('g',{class:'mal'},$('kMal')),at:3},R:{el:mk('g',{class:'mal'},$('kMal')),at:17}};
-KH.mal.L.el.innerHTML=handR(-140,'#2f63d6','#fff','มือซ้าย',-1,10,'#6a3f22',4);
-KH.mal.R.el.innerHTML=handR(66,'#e0a92e','#2a1608','มือขวา',1,10,'#6a3f22',4);
-
 /* ================= ฆ้องวงใหญ่ ================= */
 const GC={cx:600,cy:540,rx:500,ry:440};
 const GN={key:'gong',name:'ฆ้องวงใหญ่',lo:2,hi:17,items:[],fx:$('gFx'),kick:16,ring:[40,70]};
@@ -455,8 +401,8 @@ GN.mal={L:{el:mk('g',{class:'mal'},$('gMal')),at:4},R:{el:mk('g',{class:'mal'},$
 GN.mal.L.el.innerHTML=handG.replace('CLR','#2f63d6');
 GN.mal.R.el.innerHTML=handG.replace('CLR','#c98f1c');
 
-const INST=[RN,TH,GN,KH];
-RN.pn=$('pnR');TH.pn=$('pnT');GN.pn=$('pnG');KH.pn=$('pnK');
+const INST=[RN,TH,GN];
+RN.pn=$('pnR');TH.pn=$('pnT');GN.pn=$('pnG');
 let sel=['ranad'];
 const act=()=>INST.filter(I=>sel.includes(I.key));
 
@@ -530,13 +476,6 @@ TH.snd=(v,t,vel,dest)=>{
   const f=TH.freq(v),b=1.5*Math.pow(185/f,.4);
   for(const [r,a,dk] of [[1,1,1],[2.76,.12,.35],[5.4,.03,.15]])osc(f*r,a*vel*.34,t,.005,b*dk,dest);
   click(t,Math.min(f*2,3000),.8,.14*vel,dest);
-};
-// ขิม: สายลวดถูกตีด้วยไม้ไผ่ปลายหนัง เสียงใส ฮาร์มอนิกครบ มีสายคู่เพี้ยนกันเล็กน้อย หางเสียงยาว
-KH.freq=v=>246*Math.pow(2,(v-4)/7);
-KH.snd=(v,t,vel,dest)=>{
-  const f=KH.freq(v),b=2.4*Math.pow(300/f,.5);
-  for(const det of [.9985,1.0015])for(const [r,a,dk] of [[1,1,1],[2,.45,.55],[3,.25,.35],[4,.12,.22]]){if(f*r<15000)osc(f*r*det,a*vel*.12,t,.002,b*dk,dest)}
-  click(t,3200,1.5,.12*vel,dest);
 };
 function tick(t,strong){
   const o=ctx.createOscillator(),g=ctx.createGain();
@@ -799,8 +738,6 @@ $('songList').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&
 for(let i=0;i<14;i++)mk('rect',{x:16+i*10,y:8+i*.9,width:8,height:62-i*1.4,rx:1.5,fill:'url(#wood)'},$('miniR'));
 for(let i=0;i<11;i++){const a=Math.PI*(1-i/10),x=85+65*Math.cos(a),y=74-60*Math.sin(a);mk('circle',{cx:x,cy:y,r:8,fill:'url(#bronze)',stroke:'#4a2e08'},$('miniG'));mk('circle',{cx:x,cy:y,r:3.2,fill:'url(#knob)'},$('miniG'))}
 for(let i=0;i<9;i++)mk('rect',{x:16+i*15.5,y:10+i*1.2,width:13,height:58-i*2,rx:2.5,fill:'url(#wood2)'},$('miniT'));
-for(let k=0;k<6;k++){const y=64-k*10.5;mk('line',{x1:14+k*3.2,y1:y,x2:156-k*3.2,y2:y,stroke:'#7a7466','stroke-width':1.3},$('miniK'))}
-for(const x of [62,108])mk('line',{x1:x,y1:14,x2:x,y2:68,stroke:'#4a2410','stroke-width':4,'stroke-dasharray':'5 5'},$('miniK'));
 const insts=()=>[...document.querySelectorAll('input[name=inst]:checked')].map(x=>x.value);
 function instUpd(){const n=insts().length;$('instNote').textContent=n?`แสดง ${n} เครื่องดนตรี${n>1?' · บรรเลงรวมวง เรียงจากบนลงล่าง':''}`:'เลือกอย่างน้อย 1 เครื่อง';$('startBtn').disabled=!n}
 document.querySelectorAll('input[name=inst]').forEach(x=>x.addEventListener('change',instUpd));
