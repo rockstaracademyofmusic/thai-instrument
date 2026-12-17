@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ระนาดเอก ห้องเรียนดนตรีไทย</title>
-<meta name="claude:search" content="เครื่องมือสอนระนาดเอกและฆ้องวงใหญ่สำหรับเปิดบนจอหน้าห้องเรียน แสดงระนาดเอก 22 ลูกและฆ้องวงใหญ่ 16 ลูกแบบสมจริง ไฮไลต์ลูกที่ต้องตีพร้อมไม้ตีมือซ้ายมือขวาที่ขยับตามโน้ต รองรับการกรอเสียงแบบสลับมือ และแถบโน้ตไทยแถวเดียวที่วิ่งผ่านเส้นแดงตามจังหวะ ครูพิมพ์โน้ตเพลงเอง ตั้งเทมโป 60–150 BPM เลือกดูทีละเครื่องหรือบรรเลงรวมวง คล้ายแอปฝึกดนตรีไทยแบบ play-along">
+<title>ห้องเรียนดนตรีไทย</title>
+<meta name="claude:search" content="เครื่องมือสอนระนาดเอกและฆ้องวงใหญ่สำหรับเปิดบนจอหน้าห้องเรียน แสดงระนาดเอก 22 ลูกและฆ้องวงใหญ่ 16 ลูกแบบสมจริง ไฮไลต์ลูกที่ต้องตีพร้อมไม้ตีมือซ้ายมือขวาที่ขยับตามโน้ต รองรับการกรอเสียงแบบสลับมือ และแถบโน้ตไทยแถวเดียวที่วิ่งผ่านเส้นแดงตามจังหวะ ครูพิมพ์โน้ตเพลงเอง ตั้งเทมโป 60–150 BPM เลือกดูทีละเครื่องหรือบรรเลงรวมวง คล้ายแอปฝึกดนตรีไทยแบบ play-along หน้าแรกเป็นพื้นแดงชาดลายทองแบบไทย ให้เลือกเพลงจากคลังและเลือกเครื่องดนตรีที่จะแสดง">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap">
 <style>
@@ -20,6 +20,85 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
+<style>
+.home{position:fixed;inset:0;z-index:20;overflow:auto;color:#f7e6c2;background:
+ radial-gradient(ellipse at 50% 0%,#7a1a12 0%,transparent 60%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23e2b552' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M36 14C43 26 43 30 36 36C29 30 29 26 36 14ZM58 36C46 43 42 43 36 36C42 29 46 29 58 36ZM36 58C29 46 29 42 36 36C43 42 43 46 36 58ZM14 36C26 29 30 29 36 36C30 43 26 43 14 36Z'/%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3Cpath d='M0 0L10 0L0 10ZM72 0L62 0L72 10ZM0 72L10 72L0 62ZM72 72L62 72L72 62Z'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(#3d0b08,#1c0503)}
+.home[hidden]{display:none}
+.hwrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px) clamp(14px,3vw,40px) 40px}
+.hh{display:flex;align-items:center;gap:clamp(14px,3vw,32px);padding:18px 0 26px;border-bottom:2px solid #e2b55255;position:relative}
+.hh::after{content:"";position:absolute;left:0;right:0;bottom:-7px;border-bottom:1px solid #e2b55233}
+.hh svg{flex:none;width:clamp(70px,10vw,120px);height:auto}
+.hh small{display:block;font:500 clamp(14px,1.5vw,18px) Kanit,sans-serif;color:#e2b552;letter-spacing:.02em}
+.hh h1{margin:2px 0 6px;font:600 clamp(34px,5.4vw,64px)/1.05 Kanit,sans-serif;color:#fff3d6}
+.hh p{margin:0;color:#e9cfa0;font-size:clamp(15px,1.6vw,19px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,2.4vw,28px);margin-top:28px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hc{background:#2a0705cc;border:1px solid #e2b55255;border-radius:20px;padding:clamp(16px,2vw,24px);box-shadow:inset 0 0 0 5px #2a0705,inset 0 0 0 6px #e2b55233}
+.hc h2{margin:0 0 14px;font:600 22px Kanit,sans-serif;color:#ffe9b8;display:flex;align-items:center;gap:10px}
+.hc h2 i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e2b552;color:#3d0b08;font-size:20px}
+#songList{display:grid;gap:8px;max-height:min(52vh,520px);overflow:auto;padding-right:4px}
+.sg{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid #e2b55240;background:#ffffff0a;color:inherit;cursor:pointer;min-height:56px}
+.sg:hover{border-color:#e2b552}
+.sg[aria-pressed=true]{background:linear-gradient(90deg,#e8bb55,#c99227);color:#2b0806;border-color:#ffd77a}
+.sg .tt{flex:1;min-width:0}
+.sg b{display:block;font:600 18px Kanit,sans-serif}
+.sg span{font-size:14px;opacity:.8}
+.sg .act{display:flex;gap:6px}
+.sg .act u{text-decoration:none;font:500 14px Kanit,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid currentColor;opacity:.85}
+.sg .tag2{font:500 12px Kanit,sans-serif;padding:2px 8px;border-radius:20px;background:#00000026}
+.hbtn{margin-top:12px;min-height:44px;width:100%;border-radius:12px;border:1.5px dashed #e2b55288;background:transparent;color:#ffe2a6;font:500 16px Kanit,sans-serif}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ic{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px 12px;border-radius:16px;border:1.5px solid #e2b55240;background:#ffffff0a;cursor:pointer;text-align:center}
+.ic input{position:absolute;opacity:0;pointer-events:none}
+.ic svg{width:100%;max-width:170px;height:78px}
+.ic b{font:600 19px Kanit,sans-serif;color:#fff0cc}
+.ic span{font-size:13px;color:#e9cfa0}
+.ic:has(input:checked){border-color:#ffd77a;background:#e2b5521f;box-shadow:0 0 0 3px #e2b55255}
+.ic:has(input:checked)::after{content:"✓";position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;background:#e2b552;color:#3d0b08;font:700 16px/26px Kanit,sans-serif}
+.ic:has(input:focus-visible){outline:3px solid #ffd77a;outline-offset:2px}
+.ic.off{opacity:.45;cursor:default}
+#instNote{margin:12px 0 0;color:#e9cfa0;font-size:15px}
+.start{margin-top:18px;width:100%;min-height:64px;border:0;border-radius:16px;background:linear-gradient(180deg,#f3cd6a,#c8901f);color:#3a0906;font:600 24px Kanit,sans-serif;box-shadow:0 6px 0 #7a4f0c,0 10px 24px #0007}
+.start:active{transform:translateY(3px);box-shadow:0 3px 0 #7a4f0c}
+.start:disabled{filter:grayscale(.8);opacity:.6}
+.foot{margin-top:22px;text-align:center;font-size:13px;color:#c9a97a}
+</style>
+<div class="home" id="home">
+ <div class="hwrap">
+  <header class="hh">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="hg" cx=".4" cy=".35"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#e2b552"/><stop offset="1" stop-color="#9a6516"/></radialGradient></defs>
+    <circle cx="60" cy="60" r="56" fill="none" stroke="#e2b552" stroke-width="2"/><circle cx="60" cy="60" r="50" fill="none" stroke="#e2b552" stroke-opacity=".4"/>
+    <g fill="url(#hg)" stroke="#7a4f0c" stroke-width="1.2"><path d="M60 14C72 34 72 42 60 60C48 42 48 34 60 14Z"/><path d="M106 60C86 72 78 72 60 60C78 48 86 48 106 60Z"/><path d="M60 106C48 86 48 78 60 60C72 78 72 86 60 106Z"/><path d="M14 60C34 48 42 48 60 60C42 72 34 72 14 60Z"/></g>
+    <g fill="none" stroke="#e2b552" stroke-width="1.4" opacity=".8"><path d="M60 60L90 30M60 60L90 90M60 60L30 90M60 60L30 30"/></g>
+    <circle cx="60" cy="60" r="9" fill="#7a1a12" stroke="#e2b552" stroke-width="2.5"/></svg>
+   <div><small>เครื่องมือสอนดนตรีไทยหน้าห้องเรียน</small><h1>ห้องเรียนดนตรีไทย</h1><p>เลือกเพลง เลือกเครื่องดนตรี แล้วเริ่มบรรเลงไปพร้อมกันทั้งห้อง</p></div>
+  </header>
+  <div class="hgrid">
+   <section class="hc" aria-labelledby="h2s"><h2 id="h2s"><i>๑</i>เลือกเพลง</h2>
+    <div id="songList"></div>
+    <button class="hbtn" id="newSong">+ เพิ่มเพลงใหม่</button>
+   </section>
+   <section class="hc" aria-labelledby="h2i"><h2 id="h2i"><i>๒</i>เลือกเครื่องดนตรี</h2>
+    <div class="ins">
+     <label class="ic"><input type="checkbox" name="inst" value="ranad" checked>
+      <svg viewBox="0 0 170 78" aria-hidden="true"><rect x="8" y="12" width="4" height="54" rx="2" fill="#1a0c06" stroke="#c9a46a"/><rect x="158" y="18" width="4" height="44" rx="2" fill="#1a0c06" stroke="#c9a46a"/>
+       <g id="miniR"></g></svg>
+      <b>ระนาดเอก</b><span>22 ลูก · ไม้แข็ง</span></label>
+     <label class="ic"><input type="checkbox" name="inst" value="gong">
+      <svg viewBox="0 0 170 78" aria-hidden="true"><path d="M20 74 A65 62 0 0 1 150 74" fill="none" stroke="#7a3d16" stroke-width="7"/><g id="miniG"></g></svg>
+      <b>ฆ้องวงใหญ่</b><span>16 ลูก · ไม้นวม</span></label>
+     <div class="ic off"><b>ระนาดทุ้ม</b><span>เร็วๆ นี้</span></div>
+     <div class="ic off"><b>ขิม</b><span>เร็วๆ นี้</span></div>
+    </div>
+    <p id="instNote">แสดง 1 เครื่องดนตรี</p>
+    <button class="start" id="startBtn">เริ่มบรรเลง ▶</button>
+   </section>
+  </div>
+  <p class="foot">กด เต็มจอ ในหน้าบรรเลงเพื่อเปิดบนโปรเจกเตอร์ · เพลงที่เพิ่มเองจะเก็บไว้ในเครื่องนี้</p>
+ </div>
+</div>
 <style>
 .app{height:100dvh;min-height:560px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;max-width:1700px;margin:0 auto;padding:8px clamp(8px,1.5vw,24px) 10px;gap:8px}
 header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
@@ -43,6 +122,7 @@ h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:600}
     <button data-m="both" aria-pressed="false">บรรเลงรวมวง</button>
   </div>
   <div class="hb">
+    <button class="btn" id="homeBtn">‹ หน้าแรก</button>
     <button class="btn" id="editBtn">แก้ไขโน้ต</button>
     <button class="btn" id="fsBtn">เต็มจอ</button>
   </div>
@@ -173,7 +253,7 @@ select{height:36px;border-radius:9px;border:1px solid var(--line);background:var
 </div>
 
 <style>
-.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
 .ov.show{display:flex}
 .dlg{background:var(--panel);color:var(--ink);border-radius:18px;max-width:820px;width:100%;max-height:92dvh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
 .dlg h2{margin:0;font-size:26px;font-weight:600}
@@ -583,23 +663,75 @@ $('fsBtn').addEventListener('click',()=>{
 const dsel=$('demo');
 DEMOS.forEach((d,i)=>dsel.insertAdjacentHTML('beforeend',`<option value="${i}">${esc(d.title)}</option>`));
 dsel.addEventListener('change',()=>{const d=DEMOS[dsel.value];if(d){$('inTitle').value=d.title;$('inText').value=d.text}dsel.value=''});
-$('editBtn').addEventListener('click',()=>{stop();$('inTitle').value=song.title;$('inText').value=song.text;$('err').textContent='';$('ov').classList.add('show');$('inText').focus()});
+/* ---------- คลังเพลง ---------- */
+const LIB=KEY+'-lib',CUR=KEY+'-cur';
+let custom=[];try{custom=JSON.parse(localStorage.getItem(LIB)||'[]')}catch(e){custom=[]}
+try{ // ย้ายเพลงที่เคยบันทึกแบบเดิม (เพลงเดียว) เข้าคลัง
+  const old=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(old&&old.text&&!localStorage.getItem(KEY+'-migrated')&&!DEMOS.some(d=>d.text===old.text))custom.push({id:'u'+Date.now(),title:old.title||'เพลงของฉัน',text:old.text});
+  localStorage.setItem(KEY+'-migrated','1');localStorage.setItem(LIB,JSON.stringify(custom));
+}catch(e){}
+const saveLib=()=>{try{localStorage.setItem(LIB,JSON.stringify(custom))}catch(e){}};
+const allSongs=()=>[...custom.map(s=>({...s,demo:false})),...DEMOS.map((d,i)=>({id:'d'+i,title:d.title,text:d.text,demo:true}))];
+let curId=null,editId=null,delArm=null;
+try{curId=localStorage.getItem(CUR)}catch(e){}
+if(!allSongs().some(s=>s.id===curId))curId=allSongs()[0].id;
+function pick(id){curId=id;const s=allSongs().find(x=>x.id===id);if(s)load(s);try{localStorage.setItem(CUR,id)}catch(e){}}
+function listSongs(){
+  $('songList').innerHTML=allSongs().map(s=>{
+    const p=parse(s.text).lines,m=p.reduce((a,l)=>a+l.ms.length,0);
+    return `<div class="sg" role="button" tabindex="0" data-id="${esc(s.id)}" aria-pressed="${s.id===curId}"><div class="tt"><b>${esc(s.title||'ไม่มีชื่อเพลง')}</b><span>${p.length} บรรทัด · ${m} ห้อง</span></div>${s.demo?'<span class="tag2">แบบฝึก</span>':`<span class="act"><u data-a="edit">แก้ไข</u><u data-a="del">${delArm===s.id?'ยืนยันลบ':'ลบ'}</u></span>`}</div>`;
+  }).join('');
+}
+$('songList').addEventListener('click',e=>{
+  const c=e.target.closest('.sg');if(!c)return;const id=c.dataset.id,a=e.target.dataset.a;
+  if(a==='del'){if(delArm===id){custom=custom.filter(s=>s.id!==id);saveLib();delArm=null;if(curId===id)pick(allSongs()[0].id)}else delArm=id;listSongs();return}
+  delArm=null;pick(id);listSongs();
+  if(a==='edit')openEd(id);
+});
+$('songList').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('sg')){e.preventDefault();e.target.click()}});
+// รูปเล็กของเครื่องดนตรีบนการ์ด
+for(let i=0;i<14;i++)mk('rect',{x:16+i*10,y:8+i*.9,width:8,height:62-i*1.4,rx:1.5,fill:'url(#wood)'},$('miniR'));
+for(let i=0;i<11;i++){const a=Math.PI*(1-i/10),x=85+65*Math.cos(a),y=74-60*Math.sin(a);mk('circle',{cx:x,cy:y,r:8,fill:'url(#bronze)',stroke:'#4a2e08'},$('miniG'));mk('circle',{cx:x,cy:y,r:3.2,fill:'url(#knob)'},$('miniG'))}
+const insts=()=>[...document.querySelectorAll('input[name=inst]:checked')].map(x=>x.value);
+function instUpd(){const n=insts().length;$('instNote').textContent=n?`แสดง ${n} เครื่องดนตรี${n>1?' · บรรเลงรวมวง เรียงจากบนลงล่าง':''}`:'เลือกอย่างน้อย 1 เครื่อง';$('startBtn').disabled=!n}
+document.querySelectorAll('input[name=inst]').forEach(x=>x.addEventListener('change',instUpd));
+$('startBtn').addEventListener('click',()=>{
+  const v=insts();if(!v.length)return;
+  const m=v.length>1?'both':v[0];document.querySelector(`.tabs button[data-m="${m}"]`).click();
+  $('home').hidden=true;measure();setX(cen[idx],false);
+});
+$('homeBtn').addEventListener('click',()=>{stop();delArm=null;listSongs();
+  const m=mode;document.querySelectorAll('input[name=inst]').forEach(x=>x.checked=m==='both'||x.value===m);instUpd();
+  $('home').hidden=false});
+$('newSong').addEventListener('click',()=>openEd(null,true));
+
+/* ---------- แก้ไขโน้ต ---------- */
+function openEd(id,blank){
+  stop();const s=id&&allSongs().find(x=>x.id===id)||song;
+  editId=blank?null:(s.id||curId);
+  $('dlgT').textContent=blank?'เพิ่มเพลงใหม่':'แก้ไขโน้ตเพลง';
+  $('inTitle').value=blank?'':s.title;$('inText').value=blank?'':s.text;$('err').textContent='';
+  $('ov').classList.add('show');(blank?$('inTitle'):$('inText')).focus();
+}
+$('editBtn').addEventListener('click',()=>openEd(curId));
 $('cancelBtn').addEventListener('click',()=>$('ov').classList.remove('show'));
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')$('ov').classList.remove('show')});
 $('applyBtn').addEventListener('click',()=>{
-  const text=$('inText').value,title=$('inTitle').value.trim();
+  const text=$('inText').value,title=$('inTitle').value.trim()||'เพลงของฉัน';
   const r=parse(text);
   if(!r.lines.length){$('err').textContent='ยังไม่มีโน้ต ลองพิมพ์ เช่น ---ด ---ร';return}
   if(r.err.length)$('err').textContent=r.err.slice(0,3).join(' · ')+' (ข้ามตัวอักษรเหล่านี้ไป)';
-  load({title,text});
-  try{localStorage.setItem(KEY,JSON.stringify({title,text}))}catch(e){}
+  const c=custom.find(x=>x.id===editId);
+  if(c){c.title=title;c.text=text}else{const id='u'+Date.now();custom.unshift({id,title,text});editId=id} // แบบฝึกจะถูกบันทึกเป็นเพลงใหม่
+  saveLib();pick(editId);listSongs();
   if(!r.err.length)$('ov').classList.remove('show');
 });
-function load(s){song={title:s.title,text:s.text,lines:parse(s.text).lines};render(false);preview(-1)}
+function load(s){song={id:s.id,title:s.title,text:s.text,lines:parse(s.text).lines};render(false);preview(-1)}
 
-let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-load(saved&&saved.text?saved:DEMOS[0]);
-try{const m=localStorage.getItem(KEY+'-mode');if(m){const b=document.querySelector(`.tabs button[data-m="${m}"]`);if(b)b.click()}}catch(e){}
+pick(curId);listSongs();
+try{const m=localStorage.getItem(KEY+'-mode');if(m){const b=document.querySelector(`.tabs button[data-m="${m}"]`);if(b)b.click();document.querySelectorAll('input[name=inst]').forEach(x=>x.checked=m==='both'||x.value===m)}}catch(e){}
+instUpd();
 }
 </script>
 </body>
