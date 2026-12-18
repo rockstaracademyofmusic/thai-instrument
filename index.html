@@ -293,6 +293,11 @@ select{height:36px;border-radius:9px;border:1px solid var(--line);background:var
 .dlg h2{margin:0;font-size:26px;font-weight:600}
 .dlg input[type=text],.dlg textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px}
 .dlg textarea{min-height:220px;font:500 20px/1.6 Kanit,Sarabun,sans-serif}
+.tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb>span{font-weight:500}
+.tb small{color:var(--mute);font-size:13px}
+.rollb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:10px;border:1.5px solid var(--gold);background:var(--bg);color:var(--gold);font:600 16px Kanit,sans-serif}
+.rollb:hover{background:var(--gold);color:var(--panel)}
 .help{font-size:15px;color:var(--mute);background:var(--bg);border-radius:10px;padding:10px 14px}
 .help code{font:600 16px Kanit,sans-serif;color:var(--ink)}
 .help p{margin:4px 0}
@@ -330,7 +335,8 @@ select{height:36px;border-radius:9px;border:1px solid var(--line);background:var
   <div class="dlg">
     <h2 id="dlgT">แก้ไขโน้ตเพลง</h2>
     <label>ชื่อเพลง<input type="text" id="inTitle"></label>
-    <label>โน้ต<textarea id="inText" spellcheck="false"></textarea></label>
+    <div class="tb"><span>โน้ต</span><button type="button" class="rollb" id="rollBtn" title="ใส่หรือเอาเครื่องหมายกรอ ~ หลังโน้ตตัวที่อยู่ก่อนเคอร์เซอร์"><svg viewBox="0 0 40 16" width="30" height="12" aria-hidden="true"><path d="M2 8 q4.5 -7 9 0 t9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>กรอ</button><small id="rollHint">วางเคอร์เซอร์หลังโน้ตที่ต้องการ แล้วกดปุ่ม</small></div>
+    <textarea id="inText" spellcheck="false" aria-label="โน้ต"></textarea>
     <div class="help">
       <p>พิมพ์โน้ต <code>ด ร ม ฟ ซ ล ท</code> ใช้ <code>-</code> แทนช่องว่าง ทุก 4 ตัวนับเป็น 1 ห้อง</p>
       <p>เสียงสูง: <code>ดํ</code> หรือ <code>ด'</code> · เสียงต่ำ: <code>ซฺ</code> หรือ <code>ซ,</code></p>
@@ -1107,6 +1113,17 @@ function openEd(id,blank){
 }
 $('editBtn').addEventListener('click',()=>openEd(curId));
 $('cancelBtn').addEventListener('click',()=>$('ov').classList.remove('show'));
+// ปุ่มกรอ: ใส่ ~ หลังโน้ตตัวที่อยู่ก่อนเคอร์เซอร์ (รวมจุดเสียงสูง/ต่ำ) ถ้ามี ~ อยู่แล้วจะเอาออก
+$('rollBtn').addEventListener('click',()=>{
+  const ta=$('inText'),v=ta.value,pos=ta.selectionStart,ls=v.lastIndexOf('\n',pos-1)+1;
+  let i=pos-1;while(i>=ls&&!(v[i] in NOTES))i--;
+  if(i<ls){$('rollHint').textContent='ไม่พบโน้ตก่อนเคอร์เซอร์ในบรรทัดนี้ ลองคลิกหลังโน้ต เช่น หลัง ด';ta.focus();return}
+  let j=i+1;while(j<v.length&&/['’ํ\u0307,ฺ\u0323]/.test(v[j]))j++;
+  let nv,np;
+  if(/[~〜∿]/.test(v[j]||'')){nv=v.slice(0,j)+v.slice(j+1);np=j;$('rollHint').textContent=`เอาการกรอออกจาก ${v[i]} แล้ว`}
+  else{nv=v.slice(0,j)+'~'+v.slice(j);np=j+1;$('rollHint').textContent=`ใส่การกรอให้ ${v[i]} แล้ว จะกรอยาวจนถึงโน้ตตัวถัดไป`}
+  ta.value=nv;ta.focus();ta.setSelectionRange(np,np);
+});
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')$('ov').classList.remove('show')});
 $('applyBtn').addEventListener('click',()=>{
   const text=$('inText').value,title=$('inTitle').value.trim()||'เพลงของฉัน';
