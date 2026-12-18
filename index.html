@@ -926,13 +926,12 @@ for(let i=0;i<9;i++)mk('rect',{x:16+i*15.5,y:10+i*1.2,width:13,height:58-i*2,rx:
      ${mal?mal(h[0],h[1]):''}<ellipse cx="${h[0]}" cy="${h[1]}" rx="7.5" ry="6.5" fill="${SK}" stroke="${SKD}" stroke-width="1.4"/></g>`;
   }
   // ท่าตีระนาดจริง มองจากหน้าเวที: แขนบนห้อยข้างลำตัว ศอกงอราว 90° แขนล่างยื่นมาข้างหน้าจึงดูสั้นลง มือกำไม้ตีชี้ลงที่ลูกระนาด
-  function arm2(sx,sy,ex,ey,hx,hy,mal,delay){
-    const sl=[sx+(ex-sx)*.5,sy+(ey-sy)*.5];
-    return `<g class="arm" style="transform-origin:${ex}px ${ey}px;animation-delay:${delay}s">
-     <path d="M${sx} ${sy} L${ex} ${ey}" stroke="${SKD}" stroke-width="13.5" stroke-linecap="round"/><path d="M${sx} ${sy} L${ex} ${ey}" stroke="${SK}" stroke-width="11" stroke-linecap="round"/>
+  function arm2(sx,sy,ex,ey,hx,hy,mal,delay){ // แขนบนอยู่นิ่งติดไหล่ ขยับเฉพาะแขนล่างและข้อมือรอบข้อศอก (ข้อต่อไม่หลุด)
+    const sl=[sx+(ex-sx)*.5,sy+(ey-sy)*.5],an=delay==null?'':` class="arm" style="transform-origin:${ex}px ${ey}px;animation-delay:${delay}s"`;
+    return `<g><path d="M${sx} ${sy} L${ex} ${ey}" stroke="${SKD}" stroke-width="13.5" stroke-linecap="round"/><path d="M${sx} ${sy} L${ex} ${ey}" stroke="${SK}" stroke-width="11" stroke-linecap="round"/>
      <path d="M${sx} ${sy} L${P(sl)}" stroke="${SHIRT}" stroke-width="17" stroke-linecap="round"/>
-     <path d="M${ex} ${ey} L${hx} ${hy}" stroke="${SKD}" stroke-width="15" stroke-linecap="round"/><path d="M${ex} ${ey} L${hx} ${hy}" stroke="${SK}" stroke-width="12.5" stroke-linecap="round"/>
-     ${mal(hx,hy)}<ellipse cx="${hx}" cy="${hy}" rx="9" ry="8" fill="${SK}" stroke="${SKD}" stroke-width="1.4"/><path d="M${hx-5} ${hy-2} h10 M${hx-5} ${hy+2} h10" stroke="${SKD}" stroke-width="1"/></g>`;
+     <g${an}><circle cx="${ex}" cy="${ey}" r="6.2" fill="${SK}"/><path d="M${ex} ${ey} L${hx} ${hy}" stroke="${SKD}" stroke-width="15" stroke-linecap="round"/><path d="M${ex} ${ey} L${hx} ${hy}" stroke="${SK}" stroke-width="12.5" stroke-linecap="round"/>
+     ${mal(hx,hy)}<ellipse cx="${hx}" cy="${hy}" rx="9" ry="8" fill="${SK}" stroke="${SKD}" stroke-width="1.4"/><path d="M${hx-5} ${hy-2} h10 M${hx-5} ${hy+2} h10" stroke="${SKD}" stroke-width="1"/></g></g>`;
   }
   const playR=(k,barY,spread,mal,d)=>{const [[lx,ly],[rx,ry]]=k.sh,ey=barY-26,hy=barY-14,cx=(lx+rx)/2;
     return arm2(lx,ly,cx-40,ey,cx-spread,hy,mal(-2),d)+arm2(rx,ry,cx+40,ey,cx+spread,hy,mal(2),d+.22)};
@@ -1046,16 +1045,16 @@ for(let i=0;i<9;i++)mk('rect',{x:16+i*15.5,y:10+i*1.2,width:13,height:58-i*2,rx:
   // ฆ้องวงใหญ่: นั่งกลางวง ตีลูกฆ้องด้านหน้าซ้าย-ขวา
   s+=gongPart(false);
   const k3=body(GX,FL-12,false,true);s+=k3.h+gongPart(true);
-  {const [[lx,ly],[rx,ry]]=k3.sh,gl=gpt(gAng[4],GTOP),gr=gpt(gAng[11],GTOP);
-   s+=arm2(lx,ly,GX-56,ly+38,gl[0]+8,gl[1]-30,(x,y)=>`<line x1="${x}" y1="${y}" x2="${gl[0]}" y2="${gl[1]-12}" stroke="#d8b47a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="${gl[0]}" cy="${gl[1]-10}" rx="8" ry="5.5" fill="#efe1c0" stroke="#8f7a55"/>`,.05)
-     +arm2(rx,ry,GX+56,ry+38,gr[0]-8,gr[1]-30,(x,y)=>`<line x1="${x}" y1="${y}" x2="${gr[0]}" y2="${gr[1]-12}" stroke="#d8b47a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="${gr[0]}" cy="${gr[1]-10}" rx="8" ry="5.5" fill="#efe1c0" stroke="#8f7a55"/>`,.27);}
+  {const [[lx,ly],[rx,ry]]=k3.sh,gm=(g,side)=>{const [gx,gy]=g,ex=GX+side*42,ey=ly+52,dx=gx-ex,dy=(gy-16)-ey,d=Math.hypot(dx,dy),hx=ex+dx/d*44,hy=ey+dy/d*44;
+     return arm2(GX+side*30,ly,ex,ey,hx,hy,(x,y)=>`<line x1="${x}" y1="${y}" x2="${gx}" y2="${gy-12}" stroke="#d8b47a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="${gx}" cy="${gy-10}" rx="8" ry="5.5" fill="#efe1c0" stroke="#8f7a55"/>`,side<0?.05:.27)};
+   s+=gm(gpt(gAng[5],GTOP),-1)+gm(gpt(gAng[10],GTOP),1);}
   // ขลุ่ยรีคอร์เดอร์ (นั่งขัดสมาธิ ถือขลุ่ยทำมุมราว 40° จากลำตัว)
   const k4=body(1106,FL-4,true,true),[mx,my]=k4.mouth,RC=recorder(mx,my-2,mx+22,my+78);
   s+=k4.h+RC.h;
   const fing=(t,side)=>{const c=RC.at(t,0);let f='';for(const d of [-7,0,7]){const p=RC.at(t+d/78,0);f+=`<ellipse cx="${(p[0]+side*4).toFixed(1)}" cy="${p[1].toFixed(1)}" rx="5.5" ry="3.4" fill="${SK}" stroke="${SKD}" stroke-width="1"/>`}return {c,f}};
   const fL=fing(.4,-1),fR=fing(.66,1);
-  s+=`<g class="arm b1">${arm2(...k4.sh[0],k4.sh[0][0]-14,k4.sh[0][1]+40,fL.c[0]-9,fL.c[1]+2,()=>'',0)}</g>${fL.f}`;
-  s+=`<g class="arm b2">${arm2(...k4.sh[1],k4.sh[1][0]+16,k4.sh[1][1]+44,fR.c[0]+9,fR.c[1]+2,()=>'',0)}</g>${fR.f}`;
+  s+=`<g>${arm2(...k4.sh[0],k4.sh[0][0]-14,k4.sh[0][1]+40,fL.c[0]-9,fL.c[1]+2,()=>'',null)}</g>${fL.f}`;
+  s+=`<g>${arm2(...k4.sh[1],k4.sh[1][0]+16,k4.sh[1][1]+44,fR.c[0]+9,fR.c[1]+2,()=>'',null)}</g>${fR.f}`;
   // ม่านเวที
   const drape=(left)=>{const x=left?0:1300,d=left?1:-1;
     return `<path d="M${x} 0 L${x+d*150} 0 Q${x+d*120} 180 ${x+d*66} 250 Q${x+d*96} 330 ${x+d*118} 470 L${x} 470Z" fill="url(#folds)" stroke="#3a040a" stroke-width="2"/>
