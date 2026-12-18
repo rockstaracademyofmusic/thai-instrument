@@ -37,8 +37,8 @@ button{cursor:pointer}
 .hero svg{display:block;width:100%;height:auto}
 .hero .hl{animation:hitL var(--d) cubic-bezier(.5,0,.6,1) infinite}
 .hero .hr{animation:hitR var(--d) cubic-bezier(.5,0,.6,1) infinite}
-@keyframes hitL{0%,100%{transform:rotate(10deg)}42%{transform:rotate(0)}52%{transform:rotate(-1.5deg)}}
-@keyframes hitR{0%,100%{transform:rotate(-10deg)}42%{transform:rotate(0)}52%{transform:rotate(1.5deg)}}
+@keyframes hitL{0%,100%{transform:rotate(7deg)}42%{transform:rotate(0)}52%{transform:rotate(-1.5deg)}}
+@keyframes hitR{0%,100%{transform:rotate(-7deg)}42%{transform:rotate(0)}52%{transform:rotate(1.5deg)}}
 .hero .fx{animation:fx var(--d) linear infinite;opacity:0;transform-box:fill-box;transform-origin:center}
 @keyframes fx{0%,38%{opacity:0;transform:scale(.5)}44%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.7)}}
 .hero .fgl,.hero .fgr{animation:fgl 1.6s ease-in-out infinite;transform-box:fill-box}
@@ -944,8 +944,8 @@ for(let i=0;i<9;i++)mk('rect',{x:16+i*15.5,y:10+i*1.2,width:13,height:58-i*2,rx:
      <g${an}><circle cx="${ex}" cy="${ey}" r="6.2" fill="${SK}"/><path d="M${ex} ${ey} L${hx} ${hy}" stroke="${SKD}" stroke-width="15" stroke-linecap="round"/><path d="M${ex} ${ey} L${hx} ${hy}" stroke="${SK}" stroke-width="12.5" stroke-linecap="round"/>
      ${mal(hx,hy)}<ellipse cx="${hx}" cy="${hy}" rx="9" ry="8" fill="${SK}" stroke="${SKD}" stroke-width="1.4"/><path d="M${hx-5} ${hy-2} h10 M${hx-5} ${hy+2} h10" stroke="${SKD}" stroke-width="1"/></g>${fx}</g>`;
   }
-  const playR=(k,barY,spread,mal,d,dur)=>{const [[lx,ly],[rx,ry]]=k.sh,ey=barY-32,hy=barY-17,cx=(lx+rx)/2; // barY = จุดที่หัวไม้ตกบนลูกระนาด
-    return arm2(lx,ly,cx-40,ey,cx-spread,hy,mal(-2),d,{side:-1,dur,fx:[cx-spread-2,barY]})+arm2(rx,ry,cx+40,ey,cx+spread,hy,mal(2),d+dur/2,{side:1,dur,fx:[cx+spread+2,barY]})};
+  const playR=(k,barY,spread,mal,d,dur)=>{const [[lx,ly],[rx,ry]]=k.sh,ey=barY-15,hy=barY-12,cx=(lx+rx)/2; // barY = จุดที่หัวไม้ตกบนลูกระนาด
+    return arm2(lx,ly,cx-42,ey,cx-spread,hy,mal(-2),d,{side:-1,dur,fx:[cx-spread-2,barY]})+arm2(rx,ry,cx+42,ey,cx+spread,hy,mal(2),d+dur/2,{side:1,dur,fx:[cx+spread+2,barY]})};
   // ลำตัวเด็ก (ไม่รวมแขน) นั่งที่พื้น hip = ระดับก้น
   function body(x,hip,girl,legs){
     const sy=hip-112,hc=sy-36;let h='';
@@ -973,18 +973,19 @@ for(let i=0;i<9;i++)mk('rect',{x:16+i*15.5,y:10+i*1.2,width:13,height:58-i*2,rx:
     h+=`<circle cx="${x-12}" cy="${hc+9}" r="3.5" fill="#f19a9a" opacity=".45"/><circle cx="${x+12}" cy="${hc+9}" r="3.5" fill="#f19a9a" opacity=".45"/>`;
     return {h,sh:[[x-30,sy+6],[x+30,sy+6]],mouth:[x,hc+14]};
   }
-  const mHard=(dx)=>(x,y)=>`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+15}" stroke="#d8b47a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="${x+dx}" cy="${y+17}" rx="6" ry="4.5" fill="#fff" stroke="#999"/>`;
+  const mHard=(dx)=>(x,y)=>`<line x1="${x}" y1="${y}" x2="${x+dx*2}" y2="${y+10}" stroke="#d8b47a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="${x+dx*2}" cy="${y+12}" rx="6" ry="4.5" fill="#fff" stroke="#999"/>`;
   const mSoft=(dx,dy=24)=>(x,y)=>`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" stroke="#d8b47a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="${x+dx}" cy="${y+dy+2}" rx="8" ry="6" fill="#efe1c0" stroke="#8f7a55"/>`;
   // ระนาดเอก (มุมมองจากหน้าเวที เห็นหน้ารางและผิวบนของลูกระนาด): รางทรงเรือ หัวท้ายงอน ตีนคางหมู
   function ranadEk(cx){
     const T=FL-114,F=FL-84,n=22,x0=cx-130,x1=cx+130,w=(x1-x0)/n;let h='';
-    h+=`<path d="M${cx-46} ${FL-44} L${cx+46} ${FL-44} L${cx+60} ${FL} L${cx-60} ${FL}Z" fill="url(#lacq)" stroke="#d6a646" stroke-width="2"/><path d="M${cx-54} ${FL-14} H${cx+54}" stroke="#d6a646" stroke-width="2"/>`;
+    h+=`<path d="M${cx-46} ${FL-44} L${cx+46} ${FL-44} L${cx+60} ${FL} L${cx-60} ${FL}Z" fill="url(#goldB)" stroke="#d6a646" stroke-width="2"/><path d="M${cx-54} ${FL-14} H${cx+54}" stroke="#d6a646" stroke-width="2"/>`;
     h+=`<path d="M${cx-150} ${T-16} Q${cx} ${T+10} ${cx+150} ${T-16} L${cx+140} ${T+6} Q${cx} ${T+26} ${cx-140} ${T+6}Z" fill="#2a0c05"/>`;
     h+=`<path d="M${x0-6} ${T+2} L${x1+6} ${T+2} L${x1+6} ${F+2} L${x0-6} ${F+2}Z" fill="#1a0703"/>`;
     for(let i=0;i<n;i++){const xa=x0+i*w+1.2,xb=xa+w-2.4,yb=T+4+i*.7,yf=F-1-i*.25,sh=(v)=>cx+(v-cx)*.965;
       h+=`<path d="M${sh(xa).toFixed(1)} ${yb.toFixed(1)} L${sh(xb).toFixed(1)} ${yb.toFixed(1)} L${xb.toFixed(1)} ${yf.toFixed(1)} L${xa.toFixed(1)} ${yf.toFixed(1)}Z" fill="url(#barE)" stroke="#2a0c05" stroke-width=".8"/>`}
     h+=`<path d="M${x0} ${T+9} Q${cx} ${T+17} ${x1} ${T+20}" stroke="#efe2c4" stroke-width="1.3" fill="none" opacity=".8"/><path d="M${x0} ${F-6} H${x1}" stroke="#efe2c4" stroke-width="1.3" opacity=".8"/>`;
     h+=`<path d="M${cx-156} ${T-22} Q${cx-138} ${F-2} ${cx-104} ${F+1} L${cx+104} ${F+1} Q${cx+138} ${F-2} ${cx+156} ${T-22} Q${cx+150} ${F+14} ${cx+118} ${F+22} Q${cx} ${FL-30} ${cx-118} ${F+22} Q${cx-150} ${F+14} ${cx-156} ${T-22}Z" fill="url(#lacq)" stroke="#d6a646" stroke-width="2.5"/>`;
+    h+=`<path d="M${cx-156} ${T-22} Q${cx-138} ${F-2} ${cx-104} ${F+1} L${cx+104} ${F+1} Q${cx+138} ${F-2} ${cx+156} ${T-22} Q${cx+150} ${F+14} ${cx+118} ${F+22} Q${cx} ${FL-30} ${cx-118} ${F+22} Q${cx-150} ${F+14} ${cx-156} ${T-22}Z" fill="url(#kanok)" opacity=".9"/>`;
     h+=`<path d="M${cx-118} ${F+10} Q${cx} ${FL-44} ${cx+118} ${F+10}" fill="none" stroke="#d6a646" stroke-width="1.4"/><path d="M${cx-100} ${F+16} Q${cx} ${FL-38} ${cx+100} ${F+16}" fill="none" stroke="#d6a646" stroke-width="1" stroke-dasharray="2 5"/>`;
     h+=`<path d="M${cx-156} ${T-22} q-6 -10 2 -14 q8 -2 6 8" fill="none" stroke="#d6a646" stroke-width="3"/><path d="M${cx+156} ${T-22} q6 -10 -2 -14 q-8 -2 -6 8" fill="none" stroke="#d6a646" stroke-width="3"/>`;
     return {h,barY:FL-101};
@@ -992,16 +993,19 @@ for(let i=0;i<9;i++)mk('rect',{x:16+i*15.5,y:10+i*1.2,width:13,height:58-i*2,rx:
   // ระนาดทุ้ม: รางทรงหีบ ด้านหน้าตรงมีลายทอง หัวท้ายงอนเล็กน้อย ขาสั้น 4 ขา
   function ranadThum(cx){
     const T=FL-112,F=FL-82,n=17,x0=cx-134,x1=cx+134,w=(x1-x0)/n;let h='';
-    for(const lx of [cx-128,cx-70,cx+70,cx+128])h+=`<rect x="${lx-7}" y="${FL-30}" width="14" height="30" rx="3" fill="url(#lacq)" stroke="#d6a646" stroke-width="1"/>`;
+    h+=`<path d="M${cx-132} ${FL-34} H${cx+132} L${cx+138} ${FL-12} H${cx-138}Z" fill="url(#goldB)" stroke="#7a4f0c" stroke-width="1.5"/>`;
+    for(const lx of [cx-126,cx+126])h+=`<path d="M${lx-10} ${FL-12} h20 l-3 12 h-14Z" fill="url(#goldB)" stroke="#7a4f0c"/>`;
     h+=`<path d="M${cx-150} ${T-6} L${cx+150} ${T-6} L${cx+142} ${T+8} L${cx-142} ${T+8}Z" fill="#2a0c05"/>`;
     h+=`<path d="M${x0-6} ${T+2} L${x1+6} ${T+2} L${x1+6} ${F+2} L${x0-6} ${F+2}Z" fill="#1a0703"/>`;
     for(let i=0;i<n;i++){const xa=x0+i*w+1.5,xb=xa+w-3,yb=T+3+i*.6,yf=F-1-i*.2,sh=(v)=>cx+(v-cx)*.965;
       h+=`<path d="M${sh(xa).toFixed(1)} ${yb.toFixed(1)} L${sh(xb).toFixed(1)} ${yb.toFixed(1)} L${xb.toFixed(1)} ${yf.toFixed(1)} L${xa.toFixed(1)} ${yf.toFixed(1)}Z" fill="url(#barT)" stroke="#4a2410" stroke-width=".8"/>`}
     h+=`<path d="M${x0} ${T+9} H${x1}" stroke="#efe2c4" stroke-width="1.3" opacity=".8"/><path d="M${x0} ${F-6} H${x1}" stroke="#efe2c4" stroke-width="1.3" opacity=".8"/>`;
-    h+=`<path d="M${cx-156} ${F-8} L${cx+156} ${F-8} L${cx+146} ${FL-28} L${cx-146} ${FL-28}Z" fill="url(#lacq)" stroke="#d6a646" stroke-width="2.5"/>`;
-    h+=`<rect x="${cx-128}" y="${F}" width="256" height="${FL-28-F-8}" rx="4" fill="none" stroke="#d6a646" stroke-width="1.4"/>`;
-    h+=`<g transform="translate(${cx} ${(F+FL-36)/2})" fill="none" stroke="#d6a646" stroke-width="1.3"><path d="M0 -12 C6 -4 6 -2 0 2 C-6 -2 -6 -4 0 -12Z M16 0 C6 5 3 5 0 2 C3 -2 6 -2 16 0Z M-16 0 C-6 5 -3 5 0 2 C-3 -2 -6 -2 -16 0Z"/><path d="M-110 0 H-30 M30 0 H110" stroke-dasharray="3 5"/></g>`;
-    h+=`<path d="M${cx-156} ${F-8} q-4 -10 4 -12 M${cx+156} ${F-8} q4 -10 -4 -12" fill="none" stroke="#d6a646" stroke-width="3"/>`;
+    {const fp=`M${cx-160} ${T-20} Q${cx-150} ${F-6} ${cx-118} ${F-6} L${cx+118} ${F-6} Q${cx+150} ${F-6} ${cx+160} ${T-20} Q${cx+156} ${FL-40} ${cx+124} ${FL-34} L${cx-124} ${FL-34} Q${cx-156} ${FL-40} ${cx-160} ${T-20}Z`;
+     h+=`<path d="${fp}" fill="url(#lacq)" stroke="#d6a646" stroke-width="2.5"/><path d="${fp}" fill="url(#kanok)" opacity=".9"/>`;}
+    if(0)h+=`<path d="M${cx-156} ${F-8} L${cx+156} ${F-8} L${cx+146} ${FL-28} L${cx-146} ${FL-28}Z" fill="url(#lacq)" stroke="#d6a646" stroke-width="2.5"/>`;
+    if(0)h+=`<rect x="${cx-128}" y="${F}" width="256" height="${FL-28-F-8}" rx="4" fill="none" stroke="#d6a646" stroke-width="1.4"/>`;
+    if(0)h+=`<g transform="translate(${cx} ${(F+FL-36)/2})" fill="none" stroke="#d6a646" stroke-width="1.3"><path d="M0 -12 C6 -4 6 -2 0 2 C-6 -2 -6 -4 0 -12Z M16 0 C6 5 3 5 0 2 C3 -2 6 -2 16 0Z M-16 0 C-6 5 -3 5 0 2 C-3 -2 -6 -2 -16 0Z"/><path d="M-110 0 H-30 M30 0 H110" stroke-dasharray="3 5"/></g>`;
+    h+=`<path d="M${cx-160} ${T-20} q-6 -10 2 -14 q8 -2 6 8 M${cx+160} ${T-20} q6 -10 -2 -14 q-8 -2 -6 8" fill="none" stroke="#d6a646" stroke-width="3"/>`;
     return {h,barY:FL-99};
   }
   // ฆ้องวงใหญ่: วงหวายล้อมผู้ตีจากด้านหน้า ช่องเข้าอยู่ด้านหลัง ลูกฆ้อง 16 ลูก
@@ -1033,6 +1037,8 @@ for(let i=0;i<9;i++)mk('rect',{x:16+i*15.5,y:10+i*1.2,width:13,height:58-i*2,rx:
   // ---- ประกอบฉาก ----
   let s=`<defs>
    <radialGradient id="hitG"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#ffd35c" stop-opacity=".8"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient>
+   <linearGradient id="goldB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d77a"/><stop offset=".5" stop-color="#c9952e"/><stop offset="1" stop-color="#7a5212"/></linearGradient>
+   <pattern id="kanok" width="36" height="24" patternUnits="userSpaceOnUse"><path d="M2 20 C7 6 18 3 22 11 C25 17 18 21 15 16 C13 12 18 10 19 13 M18 23 C23 13 31 11 35 19 M28 4 c3 2 3 5 0 7" fill="none" stroke="#e8bf58" stroke-width="1.5" stroke-linecap="round"/></pattern>
    <linearGradient id="barE" x1="0" x2="1"><stop offset="0" stop-color="#7a2c10"/><stop offset=".5" stop-color="#c0622c"/><stop offset="1" stop-color="#6a240c"/></linearGradient>
    <linearGradient id="barT" x1="0" x2="1"><stop offset="0" stop-color="#9a6a3a"/><stop offset=".5" stop-color="#dcae78"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient>
    <linearGradient id="recH" x1="0" x2="1"><stop offset="0" stop-color="#d9c29a"/><stop offset=".45" stop-color="#fff8e8"/><stop offset="1" stop-color="#cdb48a"/></linearGradient>
@@ -1052,10 +1058,10 @@ for(let i=0;i<9;i++)mk('rect',{x:16+i*15.5,y:10+i*1.2,width:13,height:58-i*2,rx:
   ${[255,590,880,1106].map(x=>`<path d="M${x-40} 60 L${x+40} 60 L${x+170} ${FL+30} L${x-170} ${FL+30}Z" fill="url(#beam)"/><ellipse cx="${x}" cy="${FL+8}" rx="190" ry="34" fill="url(#pool)"/>`).join('')}`;
   // ระนาดทุ้ม
   const k1=body(255,FL-50,false,false),T=ranadThum(255);
-  s+=k1.h+T.h+playR(k1,T.barY,58,d=>mSoft(d,13),0,.84);
+  s+=k1.h+T.h+playR(k1,T.barY,40,d=>mSoft(d*2,9),0,.84);
   // ระนาดเอก
   const k2=body(590,FL-52,true,false),E=ranadEk(590);
-  s+=k2.h+E.h+playR(k2,E.barY,52,mHard,.1,.42);
+  s+=k2.h+E.h+playR(k2,E.barY,34,mHard,.1,.42);
   // ฆ้องวงใหญ่: นั่งกลางวง ตีลูกฆ้องด้านหน้าซ้าย-ขวา
   s+=gongPart(false);
   const k3=body(GX,FL-12,false,true);s+=k3.h+gongPart(true);
